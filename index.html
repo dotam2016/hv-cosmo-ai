@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>採用情報 | コスモグループ — 美容の未来をともにつくる</title>
+<meta name="description" content="コスモホールディングスグループの採用情報。美容ディーラー・美容家電メーカーで働く仲間を募集しています。営業職・技術職・エンジニア職。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cosmo-group.net/recruit/">
+<meta property="og:title" content="採用情報 | コスモグループ">
+<meta property="og:description" content="美容の未来をともにつくる。コスモグループ採用サイト。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cosmo-group.net/recruit/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "株式会社コスモホールディングス",
+      "url": "https://cosmo-group.net",
+      "address": { "@type": "PostalAddress", "addressLocality": "福岡市南区長丘", "addressRegion": "福岡県", "addressCountry": "JP" },
+      "contactPoint": { "@type": "ContactPoint", "telephone": "+81-92-552-5560", "email": "m-ebisawa@cosmo-group.net", "contactType": "採用担当" }
+    },
+    {
+      "@type": "JobPosting", "title": "営業職",
+      "description": "全国の美容サロンへの提案営業。オリジナル製品・美容家電の販売、技術講習やサロン開業のサポートまで幅広く担当します。",
+      "hiringOrganization": { "@type": "Organization", "name": "株式会社コスモ" },
+      "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "福岡市", "addressRegion": "福岡県", "addressCountry": "JP" } },
+      "employmentType": "FULL_TIME", "datePosted": "2026-06-29"
+    },
+    {
+      "@type": "JobPosting", "title": "技術職・エンジニア",
+      "description": "ヘアアイロン・ドライヤー等の機械設計、電子回路設計、品質管理・品質保証業務を担当します。",
+      "hiringOrganization": { "@type": "Organization", "name": "株式会社クレイツ / 株式会社ホリスティックキュアーズ" },
+      "employmentType": "FULL_TIME", "datePosted": "2026-06-29"
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+:root {
+  --black: #111111;
+  --cream: #F5F0E8;
+  --gold: #C9A96E;
+  --coral: #E8472B;
+  --navy: #1D3557;
+  --slate: #2D3A4A;
+  --ease-reveal: cubic-bezier(.22,1,.36,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; } /* Lenis handles smooth scroll — CSS smooth conflicts with GSAP pins */
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Noto Sans JP', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--gold); color: var(--black); }
+
+/* ---- SKIP LINK ---- */
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 300;
+  background: var(--gold); color: var(--black);
+  padding: 10px 16px; font-family: 'Noto Sans JP', sans-serif;
+  text-decoration: none; border-radius: 2px;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* ---- KEYFRAMES ---- */
+@keyframes floatArrow {
+  0%,100% { transform: translateY(0); opacity: .5; }
+  50% { transform: translateY(10px); opacity: 1; }
+}
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 0 rgba(201,169,110,0); }
+  50% { box-shadow: 0 0 36px rgba(201,169,110,0.35); }
+}
+
+/* ---- NAV ---- */
+#cosmo-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px clamp(20px,4vw,56px);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background .35s ease, backdrop-filter .35s ease, border-color .35s ease;
+}
+#cosmo-nav.scrolled {
+  background: rgba(17,17,17,0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(201,169,110,0.2);
+}
+.nav-link {
+  position: relative; text-decoration: none; color: var(--cream);
+  font-family: 'Noto Sans JP', sans-serif; font-weight: 300;
+  font-size: 14px; letter-spacing: 0.05em;
+}
+.nav-link::after {
+  content: ''; position: absolute; left: 0; bottom: -4px;
+  height: 1px; width: 0; background: var(--gold);
+  transition: width .35s ease;
+}
+.nav-link:hover::after { width: 100%; }
+.nav-entry {
+  text-decoration: none; color: var(--black); background: var(--gold);
+  padding: 10px 22px; border-radius: 2px;
+  font-family: 'Noto Sans JP', sans-serif; font-weight: 400;
+  font-size: 14px; letter-spacing: 0.08em;
+  transition: opacity .25s;
+}
+.nav-entry:hover { opacity: .85; }
+
+/* ---- HAMBURGER ---- */
+#hamburger {
+  display: none; flex-direction: column; gap: 6px;
+  width: 44px; height: 44px; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer; padding: 0;
+}
+.ham-line {
+  width: 26px; height: 1.5px; background: var(--cream); display: block;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+/* ---- MOBILE MENU ---- */
+#mobile-menu {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(17,17,17,0.97); backdrop-filter: blur(8px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 40px; gap: 8px;
+  transform: translateX(100%); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.7,0,.2,1), opacity .45s ease;
+}
+#mobile-menu.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+.mob-link {
+  text-decoration: none; color: var(--cream);
+  font-family: 'Noto Serif JP', serif; font-size: 28px;
+  padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);
+  display: block;
+}
+.mob-link-entry {
+  text-decoration: none; color: var(--gold);
+  font-family: 'Noto Serif JP', serif; font-size: 28px;
+  padding: 14px 0; margin-top: 12px; display: block;
+}
+
+/* ---- SECTIONS ---- */
+section { position: relative; }
+
+/* ---- HERO ---- */
+#hero {
+  min-height: 100dvh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  padding: 0 24px; overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; }
+#hero-h1 {
+  font-family: 'Noto Serif JP', serif; font-weight: 600;
+  font-size: clamp(2.6rem,7vw,6rem); line-height: 1.28;
+  letter-spacing: 0.04em;
+}
+#hero-sub {
+  margin: 28px 0 0; font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300; font-size: clamp(0.95rem,1.6vw,1.15rem);
+  letter-spacing: 0.18em; color: rgba(245,240,232,0.75); opacity: 0;
+}
+#hero-scroll {
+  position: absolute; bottom: 36px; left: clamp(20px,4vw,56px);
+  z-index: 2; display: flex; align-items: center; gap: 14px; opacity: 0;
+}
+.scroll-label {
+  font-family: 'Inter', sans-serif; font-size: 11px;
+  letter-spacing: 0.25em; color: rgba(245,240,232,0.55);
+}
+.scroll-bar {
+  display: inline-block; width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: floatArrow 2s ease-in-out infinite;
+}
+
+/* ---- GROUP MESSAGE ---- */
+#group-message {
+  min-height: 100dvh; background: var(--cream); color: var(--black);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 clamp(24px,8vw,140px);
+  position: relative; /* needed for abs-positioned scroll hint */
+}
+#gm-text {
+  font-family: 'Noto Serif JP', serif; font-weight: 600;
+  font-size: clamp(2rem,5.4vw,5rem); line-height: 1.45; letter-spacing: 0.02em;
+}
+#gm-text span { display: block; }
+#gm-rule { height: 2px; width: 0; background: var(--gold); margin-top: 48px; }
+
+/* ---- ABOUT ---- */
+#about { display: flex; min-height: 100dvh; background: var(--black); }
+.about-media {
+  width: 50%; position: relative; overflow: hidden; background: #15161a;
+  flex-shrink: 0;
+}
+.about-text {
+  width: 50%; display: flex; flex-direction: column;
+  justify-content: center; padding: clamp(40px,6vw,96px); flex-shrink: 0;
+}
+.about-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; max-width: 520px;
+}
+.stat-num {
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  font-size: clamp(2rem,3vw,2.6rem); color: var(--cream); line-height: 1;
+}
+.stat-unit { font-size: 0.5em; color: var(--gold); margin-left: 4px; }
+.stat-label {
+  font-family: 'Noto Sans JP', sans-serif; font-size: 13px;
+  letter-spacing: 0.12em; color: rgba(245,240,232,0.55); margin-top: 10px;
+}
+
+/* ---- COMPANY PANELS ---- */
+.company-panel { display: flex; min-height: 100dvh; }
+.company-text {
+  width: 60%; display: flex; flex-direction: column;
+  justify-content: center; padding: clamp(40px,7vw,120px);
+}
+.company-media {
+  width: 40%; position: relative;
+  clip-path: polygon(14% 0,100% 0,100% 100%,0 100%);
+}
+.company-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.company-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 40px; width: fit-content;
+  text-decoration: none; color: var(--cream);
+  font-family: 'Noto Sans JP', sans-serif; font-size: 14px; letter-spacing: 0.1em;
+  border: 1px solid rgba(245,240,232,0.5); padding: 14px 28px; border-radius: 2px;
+  transition: background .25s, border-color .25s;
+}
+.company-link:hover { background: rgba(245,240,232,0.1); }
+
+/* ---- WHAT WE DO ---- */
+#whatwedo { background: var(--black); padding: clamp(60px,10vh,120px) 0; }
+.band { border-top: 1px solid rgba(245,240,232,0.12); }
+.band:last-child { border-bottom: 1px solid rgba(245,240,232,0.12); }
+.band-inner {
+  display: grid; grid-template-columns: 120px 1fr auto; align-items: center;
+  gap: 24px; padding: clamp(28px,4vw,48px) clamp(24px,8vw,140px);
+}
+.band-num {
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  font-size: clamp(1.8rem,3vw,2.6rem); color: var(--gold);
+}
+.band-jp { font-family: 'Noto Serif JP', serif; font-size: clamp(1.2rem,2.4vw,2rem); }
+.band-en {
+  font-family: 'Inter', sans-serif; font-weight: 300; font-size: 13px;
+  letter-spacing: 0.12em; color: rgba(245,240,232,0.45);
+}
+
+/* ---- RECRUITMENT ACCORDION ---- */
+#recruitment {
+  background: var(--cream); color: var(--black);
+  padding: clamp(70px,12vh,140px) clamp(24px,8vw,140px);
+}
+.acc-item { border-top: 1px solid rgba(17,17,17,0.18); }
+.acc-item:last-child { border-bottom: 1px solid rgba(17,17,17,0.18); }
+.acc-btn {
+  width: 100%; display: flex; align-items: center;
+  gap: clamp(16px,3vw,40px);
+  padding: clamp(24px,3.5vw,40px) 0;
+  background: none; border: none; cursor: pointer;
+  text-align: left; color: var(--black);
+}
+.acc-num {
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  font-size: clamp(1.4rem,2.4vw,2rem); color: var(--gold); flex-shrink: 0;
+}
+.acc-titles { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.acc-title {
+  font-family: 'Noto Serif JP', serif; font-weight: 600;
+  font-size: clamp(1.3rem,2.4vw,2rem);
+}
+.acc-sub {
+  font-family: 'Noto Sans JP', sans-serif; font-weight: 300;
+  font-size: 14px; color: rgba(17,17,17,0.6);
+}
+.acc-toggle {
+  font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: 0.08em;
+  color: rgba(17,17,17,0.5); display: flex; align-items: center; gap: 10px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.acc-chevron { display: inline-block; transition: transform .4s ease; }
+.acc-panel {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .5s cubic-bezier(.7,0,.2,1);
+}
+.acc-panel.open { grid-template-rows: 1fr; }
+.acc-panel-inner { overflow: hidden; min-height: 0; }
+.acc-grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 32px; padding: 8px 0 48px;
+}
+.acc-field-label {
+  font-family: 'Inter', sans-serif; font-size: 11px;
+  letter-spacing: 0.2em; color: var(--gold); margin-bottom: 10px;
+}
+.acc-field-text {
+  font-family: 'Noto Sans JP', sans-serif; font-weight: 300;
+  font-size: 15px; line-height: 1.9; color: rgba(17,17,17,0.8);
+}
+.acc-entry-btn {
+  display: inline-flex; text-decoration: none;
+  color: var(--black); background: var(--gold);
+  padding: 12px 24px; border-radius: 2px;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 14px;
+  letter-spacing: 0.06em; margin-top: 16px;
+}
+
+/* ---- VOICES ---- */
+#voices { min-height: 100dvh; background: var(--black); overflow: hidden; }
+.voice-panel {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  transition: opacity .8s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.voice-panel.active { opacity: 1; pointer-events: auto; }
+.voice-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.voice-overlay {
+  position: absolute; inset: 0; background: rgba(17,17,17,0.62); pointer-events: none;
+}
+.voice-content {
+  position: relative; text-align: center; max-width: 900px;
+  padding: 0 clamp(24px,10vw,200px);
+}
+.voice-quote {
+  font-family: 'Noto Serif JP', serif; font-weight: 400;
+  font-size: clamp(1.4rem,3.2vw,2.6rem); line-height: 1.7;
+}
+.voice-name {
+  font-family: 'Noto Sans JP', sans-serif; font-weight: 300;
+  font-size: 14px; letter-spacing: 0.1em; color: var(--gold); margin-top: 36px;
+}
+.voice-dots {
+  position: absolute; bottom: 48px; left: 0; right: 0; z-index: 5;
+  display: flex; justify-content: center; gap: 16px;
+}
+.voice-dot {
+  width: 44px; height: 44px; display: flex; align-items: center;
+  justify-content: center; background: none; border: none; cursor: pointer;
+}
+.voice-dot-inner {
+  display: block; width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(245,240,232,0.3); transition: background .3s ease;
+}
+.voice-dot.active .voice-dot-inner { background: var(--gold); }
+
+/* ---- CULTURE FILM STRIP ---- */
+#culture {
+  background: var(--cream); color: var(--black);
+  padding: clamp(70px,12vh,140px) 0; overflow: hidden;
+}
+#filmstrip-viewport { overflow: hidden; width: 100%; }
+#filmstrip-track {
+  display: flex; gap: 24px;
+  padding: 0 clamp(24px,8vw,140px); width: max-content;
+}
+.film-frame { flex: 0 0 auto; position: relative; overflow: hidden; }
+.film-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- NUMBERS ---- */
+#numbers { background: var(--black); padding: clamp(80px,14vh,160px) clamp(24px,8vw,140px); }
+#numbers-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 48px; }
+.stat-big {
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  font-size: clamp(3rem,6vw,5.5rem); color: var(--cream); line-height: 1;
+}
+.stat-big-unit { font-size: 0.3em; color: var(--gold); margin-left: 6px; }
+.stat-big-label {
+  font-family: 'Noto Sans JP', sans-serif; font-size: 13px;
+  letter-spacing: 0.14em; color: var(--gold); margin-top: 18px;
+}
+
+/* ---- ENTRY ---- */
+#entry {
+  min-height: 100dvh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: clamp(60px,10vh,120px) 24px;
+}
+.entry-bg {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(160deg,rgba(16,16,21,0.74),rgba(26,26,46,0.80)),
+    url('design_handoff_cosmo_recruit/images/entry.png');
+  background-size: cover; background-position: center;
+  background-attachment: fixed;
+}
+.entry-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.entry-btn {
+  margin-top: 48px; text-decoration: none; color: var(--gold);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1rem,1.4vw,1.15rem); letter-spacing: 0.1em;
+  border: 1px solid var(--gold); padding: 18px 56px; border-radius: 2px;
+  display: inline-block;
+  transition: background .35s ease, color .35s ease;
+  animation: glowPulse 3.5s ease-in-out infinite;
+}
+.entry-btn:hover { background: var(--gold); color: var(--black); }
+.entry-sub-link {
+  margin-top: 28px; text-decoration: none; color: rgba(245,240,232,0.6);
+  font-family: 'Noto Sans JP', sans-serif; font-size: 14px; letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(245,240,232,0.25); padding-bottom: 3px;
+}
+.entry-contact {
+  margin-top: 56px; font-family: 'Inter', sans-serif; font-size: 13px;
+  letter-spacing: 0.06em; color: rgba(245,240,232,0.45);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.entry-contact a { color: inherit; text-decoration: none; }
+
+/* ---- FOOTER ---- */
+footer {
+  background: #0b0b0d; color: rgba(245,240,232,0.4);
+  text-align: center; padding: 40px 24px;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 12px; letter-spacing: 0.08em;
+}
+.footer-name {
+  font-family: 'Noto Serif JP', serif; color: rgba(245,240,232,0.7);
+  font-size: 15px; margin-bottom: 10px;
+}
+
+/* ---- SECTION LABELS ---- */
+.section-label {
+  font-family: 'Inter', sans-serif; font-size: 12px;
+  letter-spacing: 0.3em; color: var(--gold);
+}
+.section-h2 {
+  font-family: 'Noto Serif JP', serif; font-weight: 600;
+  font-size: clamp(1.9rem,3.6vw,3.2rem); margin: 16px 0 0; line-height: 1.4;
+}
+
+/* ---- REVEAL ---- */
+[data-reveal] {
+  opacity: 0; transform: translateY(34px);
+  transition: opacity .9s var(--ease-reveal), transform .9s var(--ease-reveal);
+}
+[data-reveal].visible { opacity: 1; transform: none; }
+
+/* ---- FOCUS ---- */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+button:focus:not(:focus-visible) { outline: none; }
+
+/* ---- REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---- COMPANIES — DESKTOP PINNED OVERLAY ---- */
+@media (min-width: 769px) {
+  #companies {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  #companies .company-panel {
+    position: absolute;
+    inset: 0;
+    min-height: unset;
+    height: 100dvh;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #companies .company-panel:first-child {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* GSAP handles per-panel transitions — skip the IO reveal inside companies */
+  #companies [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  /* Dot nav: 44×44 hit area, 8px visual dot via ::after */
+  #co-dots {
+    position: absolute;
+    bottom: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    z-index: 20;
+  }
+  .co-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .co-dot::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(245,240,232,0.3);
+    border: 1px solid rgba(245,240,232,0.5);
+    transition: background 0.4s ease, transform 0.4s ease;
+  }
+  .co-dot.active::after {
+    background: var(--cream);
+    border-color: var(--cream);
+    transform: scale(1.45);
+  }
+  /* "01 / 03" counter top-right */
+  #co-counter {
+    position: absolute;
+    top: clamp(24px,4vw,48px);
+    right: clamp(24px,6vw,80px);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: rgba(245,240,232,0.4);
+    z-index: 20;
+    pointer-events: none;
+    user-select: none;
+  }
+  #co-num {
+    font-size: 15px;
+    color: rgba(245,240,232,0.75);
+  }
+  #cosmo-nav img {height: 80px;}
+}
+
+/* ---- MOBILE ---- */
+@media (max-width: 768px) {
+  #nav-links { display: none !important; }
+  #hamburger { display: flex !important; }
+
+  #about { flex-direction: column; }
+  .about-media { width: 100%; height: 56vw; min-height: 240px; }
+  .about-text { width: 100%; padding: 48px 24px; }
+  .stats-grid { gap: 32px 16px; }
+
+  .company-panel { flex-direction: column; }
+  .company-text { width: 100%; padding: clamp(40px,8vw,60px) 24px; }
+  .company-media { width: 100%; height: 38vh; clip-path: none; }
+
+  .band-inner { grid-template-columns: 56px 1fr; }
+  .band-en { display: none; }
+
+  #filmstrip-viewport { overflow-x: auto; scroll-snap-type: x mandatory; -ms-overflow-style: none; scrollbar-width: none; }
+  #filmstrip-viewport::-webkit-scrollbar { display: none; }
+  #filmstrip-track { width: auto; }
+
+  #numbers-grid { grid-template-columns: 1fr 1fr; }
+  #cosmo-nav img {height: 65px;}
+}
+</style>
+</head>
+
+<body>
+<a href="#main-content" class="skip-link">コンテンツへスキップ</a>
+
+<!-- ============================================================ 01 — NAV -->
+<nav id="cosmo-nav" role="navigation" aria-label="メインナビゲーション">
+  <a href="#hero" style="text-decoration:none;color:var(--cream);display:flex;flex-direction:column;line-height:1.2;">
+    <!-- <span style="font-family:'Inter',sans-serif;font-weight:500;letter-spacing:0.18em;font-size:11px;color:var(--gold);">COSMO GROUP</span>
+    <span style="font-family:'Noto Serif JP',serif;font-size:14px;letter-spacing:0.08em;">コスモグループ採用サイト</span> -->
+    <img src="./logo.png" alt="COSMO GROUP">
+  </a>
+  <div id="nav-links" style="display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);">
+    <a href="#about" class="nav-link">会社について</a>
+    <a href="#companies" class="nav-link">グループ企業</a>
+    <a href="#recruitment" class="nav-link">募集職種</a>
+    <a href="#voices" class="nav-link">社員の声</a>
+    <a href="#entry" class="nav-entry">エントリー</a>
+  </div>
+  <button id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+    <span class="ham-line"></span>
+    <span class="ham-line"></span>
+    <span class="ham-line"></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="メニュー">
+  <button id="close-menu" aria-label="メニューを閉じる"
+    style="position:absolute;top:24px;right:28px;width:44px;height:44px;background:none;border:none;color:var(--cream);font-size:28px;cursor:pointer;font-family:'Inter',sans-serif;">×</button>
+  <a href="#about"      class="mob-link">会社について</a>
+  <a href="#companies"  class="mob-link">グループ企業</a>
+  <a href="#recruitment" class="mob-link">募集職種</a>
+  <a href="#voices"     class="mob-link">社員の声</a>
+  <a href="#entry"      class="mob-link-entry">エントリー →</a>
+</div>
+
+<main id="main-content">
+
+<!-- ============================================================ 02 — HERO -->
+<section id="hero" aria-label="ヒーロー">
+  <div style="position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 0%,#1a1c22 0%,#111 55%,#0b0b0d 100%);z-index:0;"></div>
+  <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1800&q=75&auto=format&fit=crop"
+    alt="" role="presentation" fetchpriority="high"
+    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+  <div class="hero-overlay" style="background:linear-gradient(rgba(17,17,17,.48),rgba(17,17,17,.66));z-index:2;"></div>
+  <div class="hero-overlay" style="background:repeating-linear-gradient(115deg,#16171c,#16171c 14px,#1c1e24 14px,#1c1e24 28px);opacity:.12;mix-blend-mode:overlay;z-index:2;"></div>
+  <div class="hero-overlay" style="background:radial-gradient(80% 60% at 50% 40%,rgba(201,169,110,.12) 0%,transparent 60%);z-index:2;"></div>
+  <div class="hero-content" style="z-index:3;">
+    <h1 id="hero-h1" style="font-family:'Noto Serif JP',serif;font-weight:600;font-size:clamp(2.6rem,7vw,6rem);line-height:1.28;letter-spacing:0.04em;">
+      <span data-line style="display:block;">美容の未来を、</span>
+      <span data-line style="display:block;">ともにつくる。</span>
+    </h1>
+    <p id="hero-sub">コスモグループで働く</p>
+  </div>
+  <div id="hero-scroll" aria-hidden="true">
+    <span class="scroll-label">SCROLL</span>
+    <span class="scroll-bar"></span>
+  </div>
+</section>
+
+<!-- ============================================================ 03 — GROUP MESSAGE -->
+<section id="group-message" aria-label="グループメッセージ">
+  <p id="gm-text">
+    <span data-gm-line>「美しさ」を支える仕事が、</span>
+    <span data-gm-line>地域を、人を、</span>
+    <span data-gm-line>動かしていく。</span>
+  </p>
+  <div id="gm-rule" role="presentation"></div>
+  <!-- scroll hint — visible only while pinned, fades once GSAP sets opacity via animation -->
+  <div id="gm-hint" aria-hidden="true"
+    style="position:absolute;bottom:40px;right:clamp(24px,6vw,80px);display:flex;align-items:center;gap:10px;opacity:.5;">
+    <span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.22em;color:#111;">SCROLL</span>
+    <span style="display:inline-block;width:1px;height:32px;background:linear-gradient(to bottom,#111,transparent);animation:floatArrow 2s ease-in-out infinite;filter:invert(1);"></span>
+  </div>
+</section>
+
+<!-- ============================================================ 04 — ABOUT -->
+<section id="about" aria-label="コスモグループについて">
+  <div class="about-media">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1300&q=75&auto=format&fit=crop"
+      alt="サロンインテリア" loading="lazy" class="about-img"
+      style="background:#15161a url('design_handoff_cosmo_recruit/images/about.png') center/cover;">
+  </div>
+  <div class="about-text">
+    <span class="section-label" data-reveal>ABOUT</span>
+    <h2 class="section-h2" data-reveal data-reveal-delay="80">コスモグループについて</h2>
+    <p data-reveal data-reveal-delay="160"
+      style="font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:clamp(0.95rem,1.3vw,1.05rem);line-height:2;color:rgba(245,240,232,.78);margin:28px 0 44px;max-width:520px;">
+      オリジナルのシャンプー・化粧品開発から、ヘアアイロン・ドライヤーなどの美容家電製造まで。私たちは「美しさ」を支えるプロダクトと技術で、全国のサロンとともに歩んでいます。
+    </p>
+    <div class="stats-grid" data-reveal data-reveal-delay="240">
+      <div>
+        <div class="stat-num"><span data-count="2017">2017</span><span class="stat-unit">年</span></div>
+        <div class="stat-label">創業</div>
+      </div>
+      <div>
+        <div class="stat-num"><span data-count="3300" data-comma>3,300</span><span class="stat-unit">万円</span></div>
+        <div class="stat-label">資本金</div>
+      </div>
+      <div>
+        <div class="stat-num"><span data-count="71">71</span><span class="stat-unit">名</span></div>
+        <div class="stat-label">従業員</div>
+      </div>
+      <div>
+        <div class="stat-num"><span data-count="3">3</span><span class="stat-unit">社</span></div>
+        <div class="stat-label">グループ会社</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 — GROUP COMPANIES -->
+<section id="companies" aria-label="グループ企業">
+
+  <!-- Cosmo -->
+  <div class="company-panel" style="background:linear-gradient(120deg,#E8472B 0%,#7a1d10 58%,#111 100%);">
+    <div class="company-text">
+      <span class="section-label" data-reveal>01 / GROUP COMPANY</span>
+      <h2 data-reveal data-reveal-delay="80"
+        style="font-family:'Noto Serif JP',serif;font-weight:700;font-size:clamp(2.2rem,5vw,4.4rem);margin:18px 0 0;line-height:1.2;">株式会社コスモ</h2>
+      <p data-reveal data-reveal-delay="160"
+        style="font-family:'Noto Serif JP',serif;font-size:clamp(1.1rem,2vw,1.7rem);margin:24px 0 0;color:rgba(245,240,232,.92);line-height:1.6;">「美容をもっと身近に、もっと豊かに。」</p>
+      <p data-reveal data-reveal-delay="220"
+        style="font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:clamp(0.95rem,1.3vw,1.05rem);margin:20px 0 0;color:rgba(245,240,232,.78);line-height:1.9;max-width:480px;">美容ディーラーとして、全国のサロンを支える。エネルギッシュで挑戦を楽しむチームです。</p>
+      <a href="#" class="company-link" data-reveal data-reveal-delay="300">詳しく見る →</a>
+    </div>
+    <div class="company-media">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1100&q=75&auto=format&fit=crop"
+        alt="コスモ 営業の現場" loading="lazy" class="company-img"
+        style="background:#3a120b url('design_handoff_cosmo_recruit/images/cosmo.png') center/cover;">
+    </div>
+  </div>
+
+  <!-- Craits -->
+  <div class="company-panel" style="background:linear-gradient(120deg,#1D3557 0%,#0e1b2e 58%,#111 100%);">
+    <div class="company-text">
+      <span class="section-label" data-reveal>02 / GROUP COMPANY</span>
+      <h2 data-reveal data-reveal-delay="80"
+        style="font-family:'Noto Serif JP',serif;font-weight:700;font-size:clamp(2.2rem,5vw,4.4rem);margin:18px 0 0;line-height:1.2;">株式会社クレイツ</h2>
+      <p data-reveal data-reveal-delay="160"
+        style="font-family:'Noto Serif JP',serif;font-size:clamp(1.1rem,2vw,1.7rem);margin:24px 0 0;color:rgba(245,240,232,.92);line-height:1.6;">「美しいを、デザインする。」</p>
+      <p data-reveal data-reveal-delay="220"
+        style="font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:clamp(0.95rem,1.3vw,1.05rem);margin:20px 0 0;color:rgba(245,240,232,.78);line-height:1.9;max-width:480px;">ヘアアイロン・ドライヤーの設計・開発。洗練された美しさを、確かな技術で形にします。</p>
+      <a href="#" class="company-link" data-reveal data-reveal-delay="300">詳しく見る →</a>
+    </div>
+    <div class="company-media">
+      <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1100&q=75&auto=format&fit=crop"
+        alt="クレイツ 設計・開発" loading="lazy" class="company-img"
+        style="background:#0e1b2e url('design_handoff_cosmo_recruit/images/craits.png') center/cover;">
+    </div>
+  </div>
+
+  <!-- Holistic Cures -->
+  <div class="company-panel" style="background:linear-gradient(120deg,#2D3A4A 0%,#1a222c 58%,#111 100%);">
+    <div class="company-text">
+      <span class="section-label" data-reveal>03 / GROUP COMPANY</span>
+      <h2 data-reveal data-reveal-delay="80"
+        style="font-family:'Noto Serif JP',serif;font-weight:700;font-size:clamp(1.9rem,4.4vw,3.8rem);margin:18px 0 0;line-height:1.25;">株式会社ホリスティックキュアーズ</h2>
+      <p data-reveal data-reveal-delay="160"
+        style="font-family:'Noto Serif JP',serif;font-size:clamp(1.1rem,2vw,1.7rem);margin:24px 0 0;color:rgba(245,240,232,.92);line-height:1.6;">「技術で、美を科学する。」</p>
+      <p data-reveal data-reveal-delay="220"
+        style="font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:clamp(0.95rem,1.3vw,1.05rem);margin:20px 0 0;color:rgba(245,240,232,.78);line-height:1.9;max-width:480px;">機能性美容家電の品質管理・品質保証。落ち着いた環境で、技術を磨き続けます。</p>
+      <a href="#" class="company-link" data-reveal data-reveal-delay="300">詳しく見る →</a>
+    </div>
+    <div class="company-media">
+      <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1100&q=75&auto=format&fit=crop"
+        alt="ホリスティックキュアーズ 品質管理ラボ" loading="lazy" class="company-img"
+        style="background:#1a222c url('design_handoff_cosmo_recruit/images/hc.png') center/cover;">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 — WHAT WE DO -->
+<section id="whatwedo" aria-label="私たちの事業">
+  <div style="padding:0 clamp(24px,8vw,140px) 56px;">
+    <span class="section-label">WHAT WE DO</span>
+    <h2 class="section-h2">私たちの事業</h2>
+  </div>
+  <div class="band" data-band>
+    <div class="band-inner">
+      <span class="band-num">01</span>
+      <span class="band-jp">シャンプー・化粧品開発</span>
+      <span class="band-en">Original Product Development</span>
+    </div>
+  </div>
+  <div class="band" data-band>
+    <div class="band-inner">
+      <span class="band-num">02</span>
+      <span class="band-jp">勉強会・技術講習</span>
+      <span class="band-en">Technical Training Sessions</span>
+    </div>
+  </div>
+  <div class="band" data-band>
+    <div class="band-inner">
+      <span class="band-num">03</span>
+      <span class="band-jp">サロン開業サポート</span>
+      <span class="band-en">Salon Launch Support</span>
+    </div>
+  </div>
+  <div class="band" data-band>
+    <div class="band-inner">
+      <span class="band-num">04</span>
+      <span class="band-jp">ヘアショーイベント</span>
+      <span class="band-en">Annual Hair Show Events</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 — RECRUITMENT -->
+<section id="recruitment" aria-label="募集職種">
+  <span class="section-label">RECRUITMENT</span>
+  <h2 class="section-h2" style="color:var(--black);margin-bottom:48px;">募集職種</h2>
+
+  <!-- Item 01 -->
+  <div class="acc-item">
+    <button class="acc-btn" id="btn-0" aria-expanded="false" aria-controls="panel-0">
+      <span class="acc-num">01</span>
+      <span class="acc-titles">
+        <span class="acc-title">営業職</span>
+        <span class="acc-sub">株式会社コスモ ・ 中途採用メイン（若手歓迎・新卒可）</span>
+      </span>
+      <span class="acc-toggle">詳細を見る <span class="acc-chevron">↓</span></span>
+    </button>
+    <div id="panel-0" class="acc-panel" role="region" aria-labelledby="btn-0">
+      <div class="acc-panel-inner">
+        <div class="acc-grid">
+          <div>
+            <div class="acc-field-label">仕事内容</div>
+            <p class="acc-field-text">全国の美容サロンへの提案営業。オリジナル製品・美容家電の販売、技術講習やサロン開業のサポートまで幅広く担当します。</p>
+          </div>
+          <div>
+            <div class="acc-field-label">求める人材</div>
+            <p class="acc-field-text">美容業界未経験OK。人と話すことが好きで、成長意欲のある方を歓迎します。</p>
+          </div>
+          <div>
+            <div class="acc-field-label">勤務地</div>
+            <p class="acc-field-text">福岡本社、および全国各エリア</p>
+          </div>
+          <div>
+            <div class="acc-field-label">雇用形態</div>
+            <p class="acc-field-text">正社員（中途・新卒）</p>
+            <a href="#entry" class="acc-entry-btn">エントリーはこちら →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item 02 -->
+  <div class="acc-item">
+    <button class="acc-btn" id="btn-1" aria-expanded="false" aria-controls="panel-1">
+      <span class="acc-num">02</span>
+      <span class="acc-titles">
+        <span class="acc-title">技術職・エンジニア</span>
+        <span class="acc-sub">クレイツ / ホリスティックキュアーズ ・ 機械設計・品質管理・電子系</span>
+      </span>
+      <span class="acc-toggle">詳細を見る <span class="acc-chevron">↓</span></span>
+    </button>
+    <div id="panel-1" class="acc-panel" role="region" aria-labelledby="btn-1">
+      <div class="acc-panel-inner">
+        <div class="acc-grid">
+          <div>
+            <div class="acc-field-label">仕事内容</div>
+            <p class="acc-field-text">ヘアアイロン・ドライヤー等の機械設計、電子回路設計、品質管理・品質保証業務を担当します。</p>
+          </div>
+          <div>
+            <div class="acc-field-label">求める人材</div>
+            <p class="acc-field-text">機械・電子系の設計または品質管理の経験者。ものづくりに情熱を持つ方。</p>
+          </div>
+          <div>
+            <div class="acc-field-label">勤務地</div>
+            <p class="acc-field-text">各社所在地（応相談）</p>
+          </div>
+          <div>
+            <div class="acc-field-label">雇用形態</div>
+            <p class="acc-field-text">正社員（中途）</p>
+            <a href="#entry" class="acc-entry-btn">エントリーはこちら →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item 03 -->
+  <div class="acc-item">
+    <button class="acc-btn" id="btn-2" aria-expanded="false" aria-controls="panel-2">
+      <span class="acc-num">03</span>
+      <span class="acc-titles">
+        <span class="acc-title">新卒採用</span>
+        <span class="acc-sub">コスモグループ各社 ・ 年間1〜2名（営業・技術）</span>
+      </span>
+      <span class="acc-toggle">詳細を見る <span class="acc-chevron">↓</span></span>
+    </button>
+    <div id="panel-2" class="acc-panel" role="region" aria-labelledby="btn-2">
+      <div class="acc-panel-inner">
+        <div class="acc-grid">
+          <div>
+            <div class="acc-field-label">仕事内容</div>
+            <p class="acc-field-text">グループ各社にて営業職または技術職としてキャリアをスタート。丁寧な研修で美容業界をゼロから学べます。</p>
+          </div>
+          <div>
+            <div class="acc-field-label">求める人材</div>
+            <p class="acc-field-text">美容・ものづくりに興味のある方。学部学科不問。</p>
+          </div>
+          <div>
+            <div class="acc-field-label">勤務地</div>
+            <p class="acc-field-text">グループ各社所在地</p>
+          </div>
+          <div>
+            <div class="acc-field-label">雇用形態</div>
+            <p class="acc-field-text">正社員（新卒）</p>
+            <a href="#entry" class="acc-entry-btn">エントリーはこちら →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 — VOICES -->
+<section id="voices" aria-label="社員の声">
+  <div class="voice-panel active" data-voice="0">
+    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1300&q=75&auto=format&fit=crop"
+      alt="" role="presentation" loading="lazy" class="voice-img"
+      style="background:#0e0b08 url('design_handoff_cosmo_recruit/images/voice1.png') center/cover;">
+    <div class="voice-overlay"></div>
+    <div class="voice-content">
+      <p class="voice-quote">「美容の知識ゼロから始めた私が、<br>今では全国のサロンオーナーと語り合える。」</p>
+      <p class="voice-name">田中 優子 / コスモ営業部 / 入社3年目</p>
+    </div>
+  </div>
+  <div class="voice-panel" data-voice="1">
+    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1300&q=75&auto=format&fit=crop"
+      alt="" role="presentation" loading="lazy" class="voice-img"
+      style="background:#0a0e12 url('design_handoff_cosmo_recruit/images/voice2.png') center/cover;">
+    <div class="voice-overlay"></div>
+    <div class="voice-content">
+      <p class="voice-quote">「自分が設計した製品が、<br>誰かの『美しい』を支えている。」</p>
+      <p class="voice-name">佐藤 健 / クレイツ 設計開発部 / 入社6年目</p>
+    </div>
+  </div>
+  <div class="voice-panel" data-voice="2">
+    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1300&q=75&auto=format&fit=crop"
+      alt="" role="presentation" loading="lazy" class="voice-img"
+      style="background:#0e0d0b url('design_handoff_cosmo_recruit/images/voice3.png') center/cover;">
+    <div class="voice-overlay"></div>
+    <div class="voice-content">
+      <p class="voice-quote">「研修も先輩も手厚くて、<br>未経験でも安心して挑戦できた。」</p>
+      <p class="voice-name">鈴木 美咲 / 新卒入社 / 営業職 1年目</p>
+    </div>
+  </div>
+  <div class="voice-dots" role="group" aria-label="社員の声ナビゲーション">
+    <button class="voice-dot active" data-target="0" aria-label="社員の声 1 — 田中優子">
+      <span class="voice-dot-inner"></span>
+    </button>
+    <button class="voice-dot" data-target="1" aria-label="社員の声 2 — 佐藤健">
+      <span class="voice-dot-inner"></span>
+    </button>
+    <button class="voice-dot" data-target="2" aria-label="社員の声 3 — 鈴木美咲">
+      <span class="voice-dot-inner"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================ 09 — CULTURE -->
+<section id="culture" aria-label="私たちの職場">
+  <div style="padding:0 clamp(24px,8vw,140px) 48px;">
+    <h2 style="font-family:'Noto Serif JP',serif;font-weight:600;font-size:clamp(1.9rem,3.6vw,3.2rem);color:var(--black);">私たちの職場</h2>
+    <p style="font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:15px;color:rgba(17,17,17,.6);margin:16px 0 0;">オフィス、開発室、品質管理ラボ — 働く環境をのぞいてみてください。</p>
+  </div>
+  <div id="filmstrip-viewport" aria-label="職場写真ギャラリー">
+    <div id="filmstrip-track">
+      <div class="film-frame" style="width:clamp(260px,30vw,420px);aspect-ratio:4/3;scroll-snap-align:center;">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=75&auto=format&fit=crop"
+          alt="エントランス・受付" loading="lazy" class="film-img"
+          style="background:#11100d url('design_handoff_cosmo_recruit/images/film1.png') center/cover;">
+      </div>
+      <div class="film-frame" style="width:clamp(220px,24vw,340px);aspect-ratio:3/4;scroll-snap-align:center;">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&q=75&auto=format&fit=crop"
+          alt="執務スペース" loading="lazy" class="film-img"
+          style="background:#0b1014 url('design_handoff_cosmo_recruit/images/film2.png') center/cover;">
+      </div>
+      <div class="film-frame" style="width:clamp(260px,30vw,420px);aspect-ratio:4/3;scroll-snap-align:center;">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=75&auto=format&fit=crop"
+          alt="ミーティングルーム" loading="lazy" class="film-img"
+          style="background:#11100d url('design_handoff_cosmo_recruit/images/film3.png') center/cover;">
+      </div>
+      <div class="film-frame" style="width:clamp(220px,24vw,340px);aspect-ratio:3/4;scroll-snap-align:center;">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=75&auto=format&fit=crop"
+          alt="開発・実験室（R&amp;D）" loading="lazy" class="film-img"
+          style="background:#080f18 url('design_handoff_cosmo_recruit/images/film4.png') center/cover;">
+      </div>
+      <div class="film-frame" style="width:clamp(260px,30vw,420px);aspect-ratio:4/3;scroll-snap-align:center;">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&q=75&auto=format&fit=crop"
+          alt="品質管理・検査室" loading="lazy" class="film-img"
+          style="background:#0c1116 url('design_handoff_cosmo_recruit/images/film5.png') center/cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 — NUMBERS -->
+<section id="numbers" aria-label="数字で見るコスモグループ">
+  <div id="numbers-grid">
+    <div style="text-align:center;">
+      <div class="stat-big"><span data-count="71">71</span><span class="stat-big-unit">名</span></div>
+      <div class="stat-big-label">従業員数</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="stat-big"><span data-count="3">3</span><span class="stat-big-unit">社</span></div>
+      <div class="stat-big-label">グループ会社</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="stat-big"><span data-count="2017">2017</span><span class="stat-big-unit">年</span></div>
+      <div class="stat-big-label">創業年</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="stat-big"><span data-count="20">20</span><span class="stat-big-unit">名</span></div>
+      <div class="stat-big-label">年間採用人数</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 11 — ENTRY -->
+<section id="entry" aria-label="エントリー">
+  <div class="entry-bg" aria-hidden="true"></div>
+  <div class="entry-content">
+    <span class="section-label">ENTRY</span>
+    <h2 style="font-family:'Noto Serif JP',serif;font-weight:600;font-size:clamp(2rem,4.4vw,3.8rem);color:var(--cream);margin:24px 0 0;line-height:1.45;">私たちと、美容の未来を<br>つくりませんか。</h2>
+    <p style="font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:clamp(0.95rem,1.4vw,1.1rem);color:rgba(245,240,232,.7);margin:28px 0 0;line-height:1.9;max-width:560px;">コスモグループの採用に関するお問い合わせ・エントリーはこちら</p>
+    <a href="mailto:m-ebisawa@cosmo-group.net" class="entry-btn">エントリーする</a>
+    <a href="mailto:m-ebisawa@cosmo-group.net" class="entry-sub-link">お問い合わせ</a>
+    <div class="entry-contact">
+      <a href="mailto:m-ebisawa@cosmo-group.net">m-ebisawa@cosmo-group.net</a>
+      <a href="tel:+81925525560">092-552-5560</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-name">株式会社コスモホールディングス</div>
+  © 2026 Cosmo Holdings Co., Ltd. All Rights Reserved.
+</footer>
+
+<!-- Lenis -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<script>
+// ============================================================
+//  COSMO RECRUIT — MAIN SCRIPT
+// ============================================================
+
+const mq768 = window.matchMedia('(max-width: 768px)');
+const isMobile = mq768.matches;
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Reload when crossing the desktop↔mobile breakpoint so GSAP recalculates from scratch
+mq768.addEventListener('change', () => window.location.reload());
+
+// ---- MOBILE MENU ----
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const closeMenuBtn = document.getElementById('close-menu');
+
+function openMenu() {
+  mobileMenu.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  closeMenuBtn.focus();
+}
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.focus();
+}
+
+hamburger.addEventListener('click', openMenu);
+closeMenuBtn.addEventListener('click', closeMenu);
+document.querySelectorAll('.mob-link, .mob-link-entry').forEach(l => l.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
+});
+
+// ---- NAV SCROLL ----
+const nav = document.getElementById('cosmo-nav');
+function updateNav() {
+  nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.55);
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ---- HERO CHARACTER ANIMATION ----
+(function initHero() {
+  const h1 = document.getElementById('hero-h1');
+  const sub = document.getElementById('hero-sub');
+  const scrl = document.getElementById('hero-scroll');
+  if (!h1) return;
+
+  const lines = h1.querySelectorAll('[data-line]');
+
+  if (!isMobile && !prefersReduced) {
+    const spans = [];
+    lines.forEach(line => {
+      const txt = line.textContent;
+      line.textContent = '';
+      [...txt].forEach(ch => {
+        const s = document.createElement('span');
+        s.textContent = ch;
+        s.style.cssText = 'display:inline-block;opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .9s cubic-bezier(.22,1,.36,1);';
+        line.appendChild(s);
+        spans.push(s);
+      });
+    });
+    spans.forEach((s, i) => setTimeout(() => { s.style.opacity = '1'; s.style.transform = 'none'; }, 300 + i * 45));
+    const after = 300 + spans.length * 45 + 200;
+    if (sub) { sub.style.transition = 'opacity 1s ease'; setTimeout(() => sub.style.opacity = '1', after); }
+    if (scrl) { scrl.style.transition = 'opacity 1s ease'; setTimeout(() => scrl.style.opacity = '1', after + 400); }
+  } else {
+    lines.forEach((line, i) => {
+      if (prefersReduced) return;
+      line.style.cssText = 'opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1);';
+      setTimeout(() => { line.style.opacity = '1'; line.style.transform = 'none'; }, 300 + i * 200);
+    });
+    if (sub && !prefersReduced) setTimeout(() => sub.style.opacity = '1', 800);
+    if (scrl && !prefersReduced) setTimeout(() => scrl.style.opacity = '1', 1200);
+    if (sub && prefersReduced) sub.style.opacity = '1';
+    if (scrl && prefersReduced) scrl.style.opacity = '1';
+  }
+})();
+
+// ---- REVEAL ANIMATIONS ----
+(function initReveals() {
+  const els = document.querySelectorAll('[data-reveal]');
+  if (prefersReduced) { els.forEach(el => el.classList.add('visible')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const delay = parseInt(e.target.getAttribute('data-reveal-delay') || '0', 10);
+      setTimeout(() => e.target.classList.add('visible'), delay);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  els.forEach(el => io.observe(el));
+})();
+
+// ---- COUNTER ANIMATION ----
+function animateCount(el) {
+  const raw = el.getAttribute('data-count');
+  const target = parseInt(raw.replace(/,/g, ''), 10);
+  const useComma = el.hasAttribute('data-comma');
+  const dur = 1700;
+  const start = performance.now();
+  (function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const v = Math.round(target * eased);
+    el.textContent = useComma ? v.toLocaleString('ja-JP') : String(v);
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+(function initCounters() {
+  if (prefersReduced) return;
+  const counters = document.querySelectorAll('[data-count]');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  counters.forEach(el => io.observe(el));
+})();
+
+// ---- ACCORDION ----
+document.querySelectorAll('.acc-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const panelId = btn.getAttribute('aria-controls');
+    const panel = document.getElementById(panelId);
+    const chevron = btn.querySelector('.acc-chevron');
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+    // close all others
+    document.querySelectorAll('.acc-btn').forEach(other => {
+      if (other === btn) return;
+      other.setAttribute('aria-expanded', 'false');
+      const op = document.getElementById(other.getAttribute('aria-controls'));
+      const oc = other.querySelector('.acc-chevron');
+      if (op) op.classList.remove('open');
+      if (oc) oc.style.transform = 'rotate(0deg)';
+    });
+
+    const next = !isOpen;
+    btn.setAttribute('aria-expanded', String(next));
+    panel.classList.toggle('open', next);
+    if (chevron) chevron.style.transform = next ? 'rotate(180deg)' : 'rotate(0deg)';
+  });
+});
+
+// ---- TESTIMONIALS ----
+const voicePanels = document.querySelectorAll('.voice-panel');
+const voiceDots = document.querySelectorAll('.voice-dot');
+let currentVoice = 0;
+let voiceTimer;
+
+function setVoice(idx) {
+  currentVoice = idx;
+  voicePanels.forEach((p, i) => p.classList.toggle('active', i === idx));
+  voiceDots.forEach((d, i) => {
+    d.classList.toggle('active', i === idx);
+    d.querySelector('.voice-dot-inner').style.background =
+      i === idx ? 'var(--gold)' : 'rgba(245,240,232,0.3)';
+  });
+}
+
+voiceDots.forEach(btn => {
+  btn.addEventListener('click', () => {
+    clearInterval(voiceTimer);
+    setVoice(parseInt(btn.getAttribute('data-target'), 10));
+    startVoiceTimer();
+  });
+});
+
+function startVoiceTimer() {
+  if (prefersReduced) return;
+  voiceTimer = setInterval(() => setVoice((currentVoice + 1) % voicePanels.length), 5000);
+}
+startVoiceTimer();
+
+// Touch swipe for voices
+(function() {
+  const section = document.getElementById('voices');
+  let tx = 0;
+  section.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, { passive: true });
+  section.addEventListener('touchend', e => {
+    const diff = tx - e.changedTouches[0].screenX;
+    if (Math.abs(diff) < 50) return;
+    clearInterval(voiceTimer);
+    const next = diff > 0
+      ? (currentVoice + 1) % voicePanels.length
+      : (currentVoice - 1 + voicePanels.length) % voicePanels.length;
+    setVoice(next);
+    startVoiceTimer();
+  }, { passive: true });
+})();
+
+// ---- GSAP DESKTOP ANIMATIONS ----
+function initGSAP() {
+  if (isMobile || prefersReduced) return;
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  const gsap = window.gsap;
+  const ST   = window.ScrollTrigger;
+  gsap.registerPlugin(ST);
+
+  // ---- Lenis smooth scroll ----
+  // Lenis v1.0.x updates window.scrollY natively, so scrollerProxy is NOT needed.
+  // The key integration: lenis.on('scroll', ST.update) + GSAP ticker drives lenis.raf()
+  if (window.Lenis) {
+    const lenis = new window.Lenis({
+      duration: 1.2,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      smoothTouch: false,
+    });
+
+    lenis.on('scroll', ST.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    window._cosmoLenis = lenis;
+  }
+
+  // ---- Group Message — pinned reveal ----
+  const gmLines = document.querySelectorAll('#gm-text [data-gm-line]');
+  const gmHint  = document.getElementById('gm-hint');
+  if (gmLines.length) {
+    gsap.set(gmLines, { opacity: 0.14 });
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#group-message',
+        start: 'top top',
+        end: '+=120%',           // reduced: 120% = easier to scroll through
+        pin: true,
+        scrub: 0.6,
+        anticipatePin: 1,        // prevents jump when pin activates
+        onLeave: () => {
+          if (gmHint) gsap.to(gmHint, { opacity: 0, duration: 0.3 });
+        },
+      },
+    });
+    gmLines.forEach((l, i) => tl.to(l, { opacity: 1, duration: 1 }, i * 0.85));
+    tl.to('#gm-rule', { width: 100, duration: 0.7 }, '+=0.05');
+  }
+
+  // ---- What We Do — bands slide from alternating sides ----
+  gsap.utils.toArray('[data-band]').forEach((b, i) => {
+    gsap.from(b, {
+      x: i % 2 ? 80 : -80,
+      opacity: 0,
+      scrollTrigger: { trigger: b, start: 'top 90%', end: 'top 60%', scrub: 0.8 },
+    });
+  });
+
+  // ---- Film strip yoyo pan ----
+  const track = document.getElementById('filmstrip-track');
+  const vp    = document.getElementById('filmstrip-viewport');
+  if (track && vp) {
+    let loop;
+    function startStrip() {
+      const dist = track.scrollWidth - vp.clientWidth;
+      if (dist <= 4) return;
+      if (loop) loop.kill();
+      gsap.set(track, { x: 0 });
+      loop = gsap.to(track, {
+        x: -dist,
+        duration: Math.max(10, dist / 22),
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+      });
+    }
+    startStrip();
+    window.addEventListener('resize', startStrip);
+    vp.addEventListener('mouseenter', () => loop && loop.pause());
+    vp.addEventListener('mouseleave', () => loop && loop.play());
+  }
+
+  // ---- Companies — pinned scroll with panel crossfade ----
+  const companiesSec = document.getElementById('companies');
+  const coPanels = gsap.utils.toArray('#companies .company-panel');
+
+  if (companiesSec && coPanels.length >= 2) {
+    // Reset any IO-applied reveal styles so company text is visible from the start
+    coPanels.forEach(p => {
+      p.querySelectorAll('[data-reveal]').forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    });
+
+    // Build dot nav
+    const dotsNav = document.createElement('div');
+    dotsNav.id = 'co-dots';
+    dotsNav.setAttribute('role', 'group');
+    dotsNav.setAttribute('aria-label', 'グループ企業を切り替える');
+    const dotBtns = coPanels.map((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'co-dot' + (i === 0 ? ' active' : '');
+      btn.setAttribute('aria-label', `グループ企業 ${i + 1} / ${coPanels.length}`);
+      dotsNav.appendChild(btn);
+      return btn;
+    });
+
+    // Build "01 / 03" counter
+    const coCounterEl = document.createElement('div');
+    coCounterEl.id = 'co-counter';
+    const coNumEl = document.createElement('span');
+    coNumEl.id = 'co-num';
+    coNumEl.textContent = '01';
+    coCounterEl.append(coNumEl, document.createTextNode(` / 0${coPanels.length}`));
+
+    companiesSec.appendChild(dotsNav);
+    companiesSec.appendChild(coCounterEl);
+
+    let activeCo = 0;
+
+    function switchCo(idx) {
+      if (idx === activeCo) return;
+      const prev = activeCo;
+      activeCo = idx;
+      const dir = idx > prev ? 1 : -1;
+
+      // Fade out previous panel
+      gsap.to(coPanels[prev], {
+        opacity: 0, duration: 0.5, ease: 'power2.inOut',
+        onComplete: () => { coPanels[prev].style.pointerEvents = 'none'; },
+      });
+
+      // Fade in new panel
+      coPanels[idx].style.pointerEvents = 'auto';
+      gsap.to(coPanels[idx], { opacity: 1, duration: 0.6, ease: 'power2.out' });
+
+      // Slide text from alternating side
+      const textEl = coPanels[idx].querySelector('.company-text');
+      if (textEl) {
+        gsap.fromTo(textEl,
+          { x: dir * 36, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.65, ease: 'power2.out', delay: 0.08 }
+        );
+      }
+
+      // Scale-in image
+      const imgEl = coPanels[idx].querySelector('.company-img');
+      if (imgEl) {
+        gsap.fromTo(imgEl,
+          { scale: 1.06, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.05 }
+        );
+      }
+
+      // Update dots + counter
+      dotBtns.forEach((d, i) => d.classList.toggle('active', i === idx));
+      coNumEl.textContent = String(idx + 1).padStart(2, '0');
+    }
+
+    // Pin section; switch panel at each 1/3 scroll threshold
+    ST.create({
+      trigger: companiesSec,
+      start: 'top top',
+      end: `+=${(coPanels.length - 1) * 100}%`,
+      pin: true,
+      anticipatePin: 1,
+      onUpdate: (self) => {
+        const newIdx = self.progress < 1 / coPanels.length
+          ? 0
+          : self.progress < 2 / coPanels.length
+            ? 1
+            : 2;
+        switchCo(newIdx);
+      },
+    });
+  }
+
+  ST.refresh();
+}
+
+// Always wait for full page load so all scripts & fonts are ready
+window.addEventListener('load', initGSAP);
+</script>
+</body>
+</html>

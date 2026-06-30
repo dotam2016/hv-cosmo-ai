@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { overflow-x: hidden; background: #111111; }
+  ::selection { background: #C9A96E; color: #111111; }
+  @keyframes floatArrow { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(10px); opacity: 1; } }
+  @keyframes glowPulse { 0%,100% { box-shadow: 0 0 0 rgba(201,169,110,0); } 50% { box-shadow: 0 0 36px rgba(201,169,110,0.35); } }
+  #nav-links a { position: relative; }
+  #nav-links a::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0; background: #C9A96E; transition: width .35s ease; }
+  #nav-links a:hover::after { width: 100%; }
+  #filmstrip-viewport::-webkit-scrollbar { display: none; }
+  .skip-link { position: absolute; left: -999px; top: 0; z-index: 200; }
+  .skip-link:focus { left: 12px; top: 12px; background: #C9A96E; color: #111; padding: 10px 16px; border-radius: 2px; }
+  /* legible empty-state captions on dark-background slots */
+  #hero-bg::part(empty), #about-img::part(empty), #cosmo-img::part(empty), #craits-img::part(empty), #hc-img::part(empty), #voice-1::part(empty), #voice-2::part(empty), #voice-3::part(empty) { color: rgba(245,240,232,0.62); }
+  #hero-bg::part(frame), #about-img::part(frame), #cosmo-img::part(frame), #craits-img::part(frame), #hc-img::part(frame), #voice-1::part(frame), #voice-2::part(frame), #voice-3::part(frame) { background: rgba(255,255,255,0.05); }
+  @media (max-width: 768px) {
+    #nav-links { display: none !important; }
+    #hamburger { display: flex !important; }
+    [data-split] { flex-direction: column !important; }
+    [data-split-media] { width: 100% !important; height: 56vh !important; }
+    [data-split-text] { width: 100% !important; padding: 48px 24px !important; }
+    [data-company] { flex-direction: column !important; }
+    [data-company-text] { width: 100% !important; padding: 0 24px !important; }
+    [data-company-media] { width: 100% !important; height: 38vh !important; }
+    [data-stats-row] { grid-template-columns: 1fr 1fr !important; gap: 40px 16px !important; }
+    [data-band-grid] { grid-template-columns: 56px 1fr !important; }
+    [data-band-en] { display: none !important; }
+    #filmstrip-viewport { overflow-x: auto !important; scroll-snap-type: x mandatory; }
+  }
+</style>
+</helmet>
+
+<div style="background:#111111; font-family:'Noto Sans JP',sans-serif; color:#F5F0E8; -webkit-font-smoothing:antialiased;">
+
+  <a href="#main-content" class="skip-link">コンテンツへスキップ</a>
+
+  <!-- 01 — NAV -->
+  <nav id="cosmo-nav" role="navigation" aria-label="メインナビゲーション" style="position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:20px clamp(20px,4vw,56px); background:transparent; transition:background .35s ease, backdrop-filter .35s ease, border-color .35s ease; border-bottom:1px solid transparent;">
+    <a href="#hero" style="text-decoration:none; color:#F5F0E8; display:flex; flex-direction:column; line-height:1.2;">
+      <span style="font-family:'Inter',sans-serif; font-weight:500; letter-spacing:0.18em; font-size:11px; color:#C9A96E;">COSMO GROUP</span>
+      <span style="font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:0.08em;">コスモグループ採用サイト</span>
+    </a>
+    <div id="nav-links" style="display:flex; align-items:center; gap:clamp(18px,2.4vw,40px); font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:14px; letter-spacing:0.05em;">
+      <a href="#about" style="text-decoration:none; color:#F5F0E8;">会社について</a>
+      <a href="#companies" style="text-decoration:none; color:#F5F0E8;">グループ企業</a>
+      <a href="#recruitment" style="text-decoration:none; color:#F5F0E8;">募集職種</a>
+      <a href="#voices" style="text-decoration:none; color:#F5F0E8;">社員の声</a>
+      <a href="#entry" style="text-decoration:none; color:#111111; background:#C9A96E; padding:10px 22px; border-radius:2px; font-weight:400; letter-spacing:0.08em;">エントリー</a>
+    </div>
+    <button id="hamburger" aria-label="メニューを開く" onClick="{{ toggleMenu }}" style="display:none; flex-direction:column; gap:6px; width:44px; height:44px; align-items:center; justify-content:center; background:none; border:none; cursor:pointer; padding:0;">
+      <span style="width:26px; height:1.5px; background:#F5F0E8; display:block;"></span>
+      <span style="width:26px; height:1.5px; background:#F5F0E8; display:block;"></span>
+      <span style="width:26px; height:1.5px; background:#F5F0E8; display:block;"></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div role="dialog" aria-label="メニュー" style="position:fixed; inset:0; z-index:150; background:rgba(17,17,17,0.97); backdrop-filter:blur(8px); transform:{{ menu.transform }}; opacity:{{ menu.opacity }}; pointer-events:{{ menu.pointer }}; transition:transform .45s cubic-bezier(.7,0,.2,1), opacity .45s ease; display:flex; flex-direction:column; justify-content:center; padding:0 40px; gap:8px;">
+    <button aria-label="メニューを閉じる" onClick="{{ closeMenu }}" style="position:absolute; top:24px; right:28px; width:44px; height:44px; background:none; border:none; color:#F5F0E8; font-size:28px; cursor:pointer; font-family:'Inter',sans-serif;">×</button>
+    <a href="#about" onClick="{{ closeMenu }}" style="text-decoration:none; color:#F5F0E8; font-family:'Noto Serif JP',serif; font-size:28px; padding:14px 0;">会社について</a>
+    <a href="#companies" onClick="{{ closeMenu }}" style="text-decoration:none; color:#F5F0E8; font-family:'Noto Serif JP',serif; font-size:28px; padding:14px 0;">グループ企業</a>
+    <a href="#recruitment" onClick="{{ closeMenu }}" style="text-decoration:none; color:#F5F0E8; font-family:'Noto Serif JP',serif; font-size:28px; padding:14px 0;">募集職種</a>
+    <a href="#voices" onClick="{{ closeMenu }}" style="text-decoration:none; color:#F5F0E8; font-family:'Noto Serif JP',serif; font-size:28px; padding:14px 0;">社員の声</a>
+    <a href="#entry" onClick="{{ closeMenu }}" style="text-decoration:none; color:#C9A96E; font-family:'Noto Serif JP',serif; font-size:28px; padding:14px 0; border-top:1px solid rgba(201,169,110,0.25); margin-top:12px;">エントリー →</a>
+  </div>
+
+  <main id="main-content">
+
+  <!-- 02 — HERO -->
+  <section id="hero" data-screen-label="Hero" style="position:relative; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 24px; overflow:hidden; background:radial-gradient(120% 120% at 50% 0%, #1a1c22 0%, #111111 55%, #0b0b0d 100%);">
+    <image-slot id="hero-bg" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1800&q=75&auto=format&fit=crop" placeholder="ヘアショー / サロンの雰囲気写真をドロップ" style="position:absolute; inset:0; width:100%; height:100%; z-index:0; background:#15110b url('images/hero.png') center/cover;"></image-slot>
+    <div style="position:absolute; inset:0; z-index:1; background:linear-gradient(rgba(17,17,17,0.48),rgba(17,17,17,0.66)); pointer-events:none;"></div>
+    <div style="position:absolute; inset:0; z-index:1; background:repeating-linear-gradient(115deg,#16171c,#16171c 14px,#1c1e24 14px,#1c1e24 28px); opacity:0.12; mix-blend-mode:overlay; pointer-events:none;"></div>
+    <div style="position:absolute; inset:0; z-index:1; background:radial-gradient(80% 60% at 50% 40%, rgba(201,169,110,0.12) 0%, transparent 60%); pointer-events:none;"></div>
+    <div style="position:relative; z-index:2;">
+      <h1 id="hero-h1" style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(2.6rem,7vw,6rem); line-height:1.28; margin:0; letter-spacing:0.04em;">
+        <span data-line style="display:block;">美容の未来を、</span>
+        <span data-line style="display:block;">ともにつくる。</span>
+      </h1>
+      <p id="hero-sub" style="margin:28px 0 0; font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:clamp(0.95rem,1.6vw,1.15rem); letter-spacing:0.18em; color:rgba(245,240,232,0.75);">コスモグループで働く</p>
+    </div>
+    <div id="hero-scroll" style="position:absolute; bottom:36px; left:clamp(20px,4vw,56px); z-index:2; display:flex; align-items:center; gap:14px; opacity:0;">
+      <span style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.25em; color:rgba(245,240,232,0.55);">SCROLL</span>
+      <span style="display:inline-block; width:1px; height:40px; background:linear-gradient(to bottom,#C9A96E,transparent); animation:floatArrow 2s ease-in-out infinite;"></span>
+    </div>
+  </section>
+
+  <!-- 03 — GROUP MESSAGE (pinned) -->
+  <section id="group-message" data-screen-label="Group Message" style="min-height:100dvh; background:#F5F0E8; color:#111111; display:flex; flex-direction:column; justify-content:center; padding:0 clamp(24px,8vw,140px);">
+    <p style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(2rem,5.4vw,5rem); line-height:1.45; margin:0; letter-spacing:0.02em;">
+      <span data-gm-line style="display:block;">「美しさ」を支える仕事が、</span>
+      <span data-gm-line style="display:block;">地域を、人を、</span>
+      <span data-gm-line style="display:block;">動かしていく。</span>
+    </p>
+    <div id="gm-rule" style="height:2px; width:0; background:#C9A96E; margin-top:48px;"></div>
+  </section>
+
+  <!-- 04 — ABOUT (split) -->
+  <section id="about" data-screen-label="About" data-split style="display:flex; min-height:100dvh; background:#111111;">
+    <div data-split-media style="width:50%; position:relative; overflow:hidden; background:#15161a;">
+      <image-slot id="about-img" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1300&q=75&auto=format&fit=crop" placeholder="オフィス / チーム / 製品の写真をドロップ" style="position:absolute; inset:0; width:100%; height:100%; background:#15161a url('images/about.png') center/cover;"></image-slot>
+    </div>
+    <div data-split-text style="width:50%; display:flex; flex-direction:column; justify-content:center; padding:clamp(40px,6vw,96px);">
+      <span data-reveal style="font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.3em; color:#C9A96E; margin-bottom:20px;">ABOUT</span>
+      <h2 data-reveal data-reveal-delay="80" style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(1.9rem,3.4vw,3rem); margin:0 0 28px; line-height:1.4;">コスモグループについて</h2>
+      <p data-reveal data-reveal-delay="160" style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:clamp(0.95rem,1.3vw,1.05rem); line-height:2; color:rgba(245,240,232,0.78); margin:0 0 44px; max-width:520px;">オリジナルのシャンプー・化粧品開発から、ヘアアイロン・ドライヤーなどの美容家電製造まで。私たちは「美しさ」を支えるプロダクトと技術で、全国のサロンとともに歩んでいます。</p>
+      <div data-reveal data-reveal-delay="240" style="display:grid; grid-template-columns:1fr 1fr; gap:36px 48px; max-width:520px;">
+        <div>
+          <div style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(2rem,3vw,2.6rem); color:#F5F0E8; line-height:1;"><span data-count="2017" data-suffix="">2017</span><span style="font-size:0.5em; color:#C9A96E; margin-left:4px;">年</span></div>
+          <div style="font-family:'Noto Sans JP',sans-serif; font-size:13px; letter-spacing:0.12em; color:rgba(245,240,232,0.55); margin-top:10px;">創業</div>
+        </div>
+        <div>
+          <div style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(2rem,3vw,2.6rem); color:#F5F0E8; line-height:1;"><span data-count="3300">3,300</span><span style="font-size:0.5em; color:#C9A96E; margin-left:4px;">万円</span></div>
+          <div style="font-family:'Noto Sans JP',sans-serif; font-size:13px; letter-spacing:0.12em; color:rgba(245,240,232,0.55); margin-top:10px;">資本金</div>
+        </div>
+        <div>
+          <div style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(2rem,3vw,2.6rem); color:#F5F0E8; line-height:1;"><span data-count="71">71</span><span style="font-size:0.5em; color:#C9A96E; margin-left:4px;">名</span></div>
+          <div style="font-family:'Noto Sans JP',sans-serif; font-size:13px; letter-spacing:0.12em; color:rgba(245,240,232,0.55); margin-top:10px;">従業員</div>
+        </div>
+        <div>
+          <div style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(2rem,3vw,2.6rem); color:#F5F0E8; line-height:1;"><span data-count="3">3</span><span style="font-size:0.5em; color:#C9A96E; margin-left:4px;">社</span></div>
+          <div style="font-family:'Noto Sans JP',sans-serif; font-size:13px; letter-spacing:0.12em; color:rgba(245,240,232,0.55); margin-top:10px;">グループ会社</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — GROUP COMPANIES -->
+  <section id="companies" data-screen-label="Companies">
+    <!-- Panel 1: Cosmo -->
+    <div data-company style="display:flex; min-height:100dvh; background:linear-gradient(120deg,#E8472B 0%,#7a1d10 58%,#111111 100%);">
+      <div data-company-text style="width:60%; display:flex; flex-direction:column; justify-content:center; padding:clamp(40px,7vw,120px);">
+        <span data-reveal style="font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.3em; color:rgba(245,240,232,0.7);">01 / GROUP COMPANY</span>
+        <h3 data-reveal data-reveal-delay="80" style="font-family:'Noto Serif JP',serif; font-weight:700; font-size:clamp(2.2rem,5vw,4.4rem); margin:18px 0 0; line-height:1.2;">株式会社コスモ</h3>
+        <p data-reveal data-reveal-delay="160" style="font-family:'Noto Serif JP',serif; font-size:clamp(1.1rem,2vw,1.7rem); margin:24px 0 0; color:rgba(245,240,232,0.92); line-height:1.6;">「美容をもっと身近に、もっと豊かに。」</p>
+        <p data-reveal data-reveal-delay="220" style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:clamp(0.95rem,1.3vw,1.05rem); margin:20px 0 0; color:rgba(245,240,232,0.78); line-height:1.9; max-width:480px;">美容ディーラーとして、全国のサロンを支える。エネルギッシュで挑戦を楽しむチームです。</p>
+        <a href="#" data-reveal data-reveal-delay="300" style="display:inline-flex; align-items:center; gap:10px; margin-top:40px; width:fit-content; text-decoration:none; color:#F5F0E8; font-family:'Noto Sans JP',sans-serif; font-size:14px; letter-spacing:0.1em; border:1px solid rgba(245,240,232,0.5); padding:14px 28px; border-radius:2px;">詳しく見る →</a>
+      </div>
+      <div data-company-media style="width:40%; position:relative; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); background:repeating-linear-gradient(135deg,rgba(0,0,0,0.25),rgba(0,0,0,0.25) 12px,rgba(0,0,0,0.12) 12px,rgba(0,0,0,0.12) 24px);">
+        <image-slot id="cosmo-img" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1100&q=75&auto=format&fit=crop" placeholder="コスモ 営業の現場・オフィス" style="position:absolute; inset:0; width:100%; height:100%; background:#3a120b url('images/cosmo.png') center/cover;"></image-slot>
+      </div>
+    </div>
+    <!-- Panel 2: Craits -->
+    <div data-company style="display:flex; min-height:100dvh; background:linear-gradient(120deg,#1D3557 0%,#0e1b2e 58%,#111111 100%);">
+      <div data-company-text style="width:60%; display:flex; flex-direction:column; justify-content:center; padding:clamp(40px,7vw,120px);">
+        <span data-reveal style="font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.3em; color:rgba(245,240,232,0.7);">02 / GROUP COMPANY</span>
+        <h3 data-reveal data-reveal-delay="80" style="font-family:'Noto Serif JP',serif; font-weight:700; font-size:clamp(2.2rem,5vw,4.4rem); margin:18px 0 0; line-height:1.2;">株式会社クレイツ</h3>
+        <p data-reveal data-reveal-delay="160" style="font-family:'Noto Serif JP',serif; font-size:clamp(1.1rem,2vw,1.7rem); margin:24px 0 0; color:rgba(245,240,232,0.92); line-height:1.6;">「美しいを、デザインする。」</p>
+        <p data-reveal data-reveal-delay="220" style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:clamp(0.95rem,1.3vw,1.05rem); margin:20px 0 0; color:rgba(245,240,232,0.78); line-height:1.9; max-width:480px;">ヘアアイロン・ドライヤーの設計・開発。洗練された美しさを、確かな技術で形にします。</p>
+        <a href="#" data-reveal data-reveal-delay="300" style="display:inline-flex; align-items:center; gap:10px; margin-top:40px; width:fit-content; text-decoration:none; color:#F5F0E8; font-family:'Noto Sans JP',sans-serif; font-size:14px; letter-spacing:0.1em; border:1px solid rgba(245,240,232,0.5); padding:14px 28px; border-radius:2px;">詳しく見る →</a>
+      </div>
+      <div data-company-media style="width:40%; position:relative; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); background:repeating-linear-gradient(135deg,rgba(0,0,0,0.25),rgba(0,0,0,0.25) 12px,rgba(0,0,0,0.12) 12px,rgba(0,0,0,0.12) 24px);">
+        <image-slot id="craits-img" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1100&q=75&auto=format&fit=crop" placeholder="クレイツ 設計・開発室" style="position:absolute; inset:0; width:100%; height:100%; background:#0e1b2e url('images/craits.png') center/cover;"></image-slot>
+      </div>
+    </div>
+    <!-- Panel 3: Holistic Cures -->
+    <div data-company style="display:flex; min-height:100dvh; background:linear-gradient(120deg,#2D3A4A 0%,#1a222c 58%,#111111 100%);">
+      <div data-company-text style="width:60%; display:flex; flex-direction:column; justify-content:center; padding:clamp(40px,7vw,120px);">
+        <span data-reveal style="font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.3em; color:rgba(245,240,232,0.7);">03 / GROUP COMPANY</span>
+        <h3 data-reveal data-reveal-delay="80" style="font-family:'Noto Serif JP',serif; font-weight:700; font-size:clamp(1.9rem,4.4vw,3.8rem); margin:18px 0 0; line-height:1.25;">株式会社ホリスティックキュアーズ</h3>
+        <p data-reveal data-reveal-delay="160" style="font-family:'Noto Serif JP',serif; font-size:clamp(1.1rem,2vw,1.7rem); margin:24px 0 0; color:rgba(245,240,232,0.92); line-height:1.6;">「技術で、美を科学する。」</p>
+        <p data-reveal data-reveal-delay="220" style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:clamp(0.95rem,1.3vw,1.05rem); margin:20px 0 0; color:rgba(245,240,232,0.78); line-height:1.9; max-width:480px;">機能性美容家電の品質管理・品質保証。落ち着いた環境で、技術を磨き続けます。</p>
+        <a href="#" data-reveal data-reveal-delay="300" style="display:inline-flex; align-items:center; gap:10px; margin-top:40px; width:fit-content; text-decoration:none; color:#F5F0E8; font-family:'Noto Sans JP',sans-serif; font-size:14px; letter-spacing:0.1em; border:1px solid rgba(245,240,232,0.5); padding:14px 28px; border-radius:2px;">詳しく見る →</a>
+      </div>
+      <div data-company-media style="width:40%; position:relative; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); background:repeating-linear-gradient(135deg,rgba(0,0,0,0.25),rgba(0,0,0,0.25) 12px,rgba(0,0,0,0.12) 12px,rgba(0,0,0,0.12) 24px);">
+        <image-slot id="hc-img" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1100&q=75&auto=format&fit=crop" placeholder="ホリスティックキュアーズ 品質管理ラボ" style="position:absolute; inset:0; width:100%; height:100%; background:#1a222c url('images/hc.png') center/cover;"></image-slot>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — WHAT WE DO -->
+  <section id="whatwedo" data-screen-label="What We Do" style="background:#111111; padding:clamp(60px,10vh,120px) 0;">
+    <div style="padding:0 clamp(24px,8vw,140px) 56px;">
+      <span style="font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.3em; color:#C9A96E;">WHAT WE DO</span>
+      <h2 style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(1.8rem,3.4vw,3rem); margin:16px 0 0;">私たちの事業</h2>
+    </div>
+    <div data-band style="border-top:1px solid rgba(245,240,232,0.12);">
+      <div data-band-grid style="display:grid; grid-template-columns:120px 1fr auto; align-items:center; gap:24px; padding:clamp(28px,4vw,48px) clamp(24px,8vw,140px);">
+        <span style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(1.8rem,3vw,2.6rem); color:#C9A96E;">01</span>
+        <span style="font-family:'Noto Serif JP',serif; font-size:clamp(1.2rem,2.4vw,2rem);">シャンプー・化粧品開発</span>
+        <span data-band-en style="font-family:'Inter',sans-serif; font-weight:300; font-size:13px; letter-spacing:0.12em; color:rgba(245,240,232,0.45);">Original Product Development</span>
+      </div>
+    </div>
+    <div data-band style="border-top:1px solid rgba(245,240,232,0.12);">
+      <div data-band-grid style="display:grid; grid-template-columns:120px 1fr auto; align-items:center; gap:24px; padding:clamp(28px,4vw,48px) clamp(24px,8vw,140px);">
+        <span style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(1.8rem,3vw,2.6rem); color:#C9A96E;">02</span>
+        <span style="font-family:'Noto Serif JP',serif; font-size:clamp(1.2rem,2.4vw,2rem);">勉強会・技術講習</span>
+        <span data-band-en style="font-family:'Inter',sans-serif; font-weight:300; font-size:13px; letter-spacing:0.12em; color:rgba(245,240,232,0.45);">Technical Training Sessions</span>
+      </div>
+    </div>
+    <div data-band style="border-top:1px solid rgba(245,240,232,0.12);">
+      <div data-band-grid style="display:grid; grid-template-columns:120px 1fr auto; align-items:center; gap:24px; padding:clamp(28px,4vw,48px) clamp(24px,8vw,140px);">
+        <span style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(1.8rem,3vw,2.6rem); color:#C9A96E;">03</span>
+        <span style="font-family:'Noto Serif JP',serif; font-size:clamp(1.2rem,2.4vw,2rem);">サロン開業サポート</span>
+        <span data-band-en style="font-family:'Inter',sans-serif; font-weight:300; font-size:13px; letter-spacing:0.12em; color:rgba(245,240,232,0.45);">Salon Launch Support</span>
+      </div>
+    </div>
+    <div data-band style="border-top:1px solid rgba(245,240,232,0.12); border-bottom:1px solid rgba(245,240,232,0.12);">
+      <div data-band-grid style="display:grid; grid-template-columns:120px 1fr auto; align-items:center; gap:24px; padding:clamp(28px,4vw,48px) clamp(24px,8vw,140px);">
+        <span style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(1.8rem,3vw,2.6rem); color:#C9A96E;">04</span>
+        <span style="font-family:'Noto Serif JP',serif; font-size:clamp(1.2rem,2.4vw,2rem);">ヘアショーイベント</span>
+        <span data-band-en style="font-family:'Inter',sans-serif; font-weight:300; font-size:13px; letter-spacing:0.12em; color:rgba(245,240,232,0.45);">Annual Hair Show Events</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 — RECRUITMENT ACCORDION -->
+  <section id="recruitment" data-screen-label="Recruitment" style="background:#F5F0E8; color:#111111; padding:clamp(70px,12vh,140px) clamp(24px,8vw,140px);">
+    <span style="font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.3em; color:#C9A96E;">RECRUITMENT</span>
+    <h2 style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(1.9rem,3.6vw,3.2rem); margin:16px 0 48px;">募集職種</h2>
+
+    <!-- Item 1 -->
+    <div style="border-top:1px solid rgba(17,17,17,0.18);">
+      <button aria-expanded="{{ acc0.expanded }}" aria-controls="panel-0" onClick="{{ toggleAcc0 }}" style="width:100%; display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(24px,3.5vw,40px) 0; background:none; border:none; cursor:pointer; text-align:left; color:#111111;">
+        <span style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(1.4rem,2.4vw,2rem); color:#C9A96E;">01</span>
+        <span style="flex:1; display:flex; flex-direction:column; gap:6px;">
+          <span style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(1.3rem,2.4vw,2rem);">営業職</span>
+          <span style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:14px; color:rgba(17,17,17,0.6);">株式会社コスモ ・ 中途採用メイン（若手歓迎・新卒可）</span>
+        </span>
+        <span style="font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.08em; color:rgba(17,17,17,0.5); display:flex; align-items:center; gap:10px;">詳細を見る <span style="display:inline-block; transition:transform .4s ease; transform:rotate({{ acc0.chevron }});">↓</span></span>
+      </button>
+      <div id="panel-0" role="region" aria-labelledby="btn-0" style="display:grid; grid-template-rows:{{ acc0.rows }}; transition:grid-template-rows .5s cubic-bezier(.7,0,.2,1);">
+        <div style="overflow:hidden; min-height:0;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; padding:8px 0 48px;">
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">仕事内容</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">全国の美容サロンへの提案営業。オリジナル製品・美容家電の販売、技術講習やサロン開業のサポートまで幅広く担当します。</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">求める人材</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">美容業界未経験OK。人と話すことが好きで、成長意欲のある方を歓迎します。</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">勤務地</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">福岡本社、および全国各エリア</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">雇用形態</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0 0 20px; color:rgba(17,17,17,0.8);">正社員（中途・新卒）</p><a href="#entry" style="display:inline-flex; text-decoration:none; color:#111; background:#C9A96E; padding:12px 24px; border-radius:2px; font-family:'Noto Sans JP',sans-serif; font-size:14px; letter-spacing:0.06em;">エントリーはこちら →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div style="border-top:1px solid rgba(17,17,17,0.18);">
+      <button aria-expanded="{{ acc1.expanded }}" aria-controls="panel-1" onClick="{{ toggleAcc1 }}" style="width:100%; display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(24px,3.5vw,40px) 0; background:none; border:none; cursor:pointer; text-align:left; color:#111111;">
+        <span style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(1.4rem,2.4vw,2rem); color:#C9A96E;">02</span>
+        <span style="flex:1; display:flex; flex-direction:column; gap:6px;">
+          <span style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(1.3rem,2.4vw,2rem);">技術職・エンジニア</span>
+          <span style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:14px; color:rgba(17,17,17,0.6);">クレイツ / ホリスティックキュアーズ ・ 機械設計・品質管理・電子系</span>
+        </span>
+        <span style="font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.08em; color:rgba(17,17,17,0.5); display:flex; align-items:center; gap:10px;">詳細を見る <span style="display:inline-block; transition:transform .4s ease; transform:rotate({{ acc1.chevron }});">↓</span></span>
+      </button>
+      <div id="panel-1" role="region" aria-labelledby="btn-1" style="display:grid; grid-template-rows:{{ acc1.rows }}; transition:grid-template-rows .5s cubic-bezier(.7,0,.2,1);">
+        <div style="overflow:hidden; min-height:0;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; padding:8px 0 48px;">
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">仕事内容</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">ヘアアイロン・ドライヤー等の機械設計、電子回路設計、品質管理・品質保証業務を担当します。</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">求める人材</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">機械・電子系の設計または品質管理の経験者。ものづくりに情熱を持つ方。</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">勤務地</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">各社所在地（応相談）</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">雇用形態</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0 0 20px; color:rgba(17,17,17,0.8);">正社員（中途）</p><a href="#entry" style="display:inline-flex; text-decoration:none; color:#111; background:#C9A96E; padding:12px 24px; border-radius:2px; font-family:'Noto Sans JP',sans-serif; font-size:14px; letter-spacing:0.06em;">エントリーはこちら →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div style="border-top:1px solid rgba(17,17,17,0.18); border-bottom:1px solid rgba(17,17,17,0.18);">
+      <button aria-expanded="{{ acc2.expanded }}" aria-controls="panel-2" onClick="{{ toggleAcc2 }}" style="width:100%; display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(24px,3.5vw,40px) 0; background:none; border:none; cursor:pointer; text-align:left; color:#111111;">
+        <span style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(1.4rem,2.4vw,2rem); color:#C9A96E;">03</span>
+        <span style="flex:1; display:flex; flex-direction:column; gap:6px;">
+          <span style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(1.3rem,2.4vw,2rem);">新卒採用</span>
+          <span style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:14px; color:rgba(17,17,17,0.6);">コスモグループ各社 ・ 年間1〜2名（営業・技術）</span>
+        </span>
+        <span style="font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.08em; color:rgba(17,17,17,0.5); display:flex; align-items:center; gap:10px;">詳細を見る <span style="display:inline-block; transition:transform .4s ease; transform:rotate({{ acc2.chevron }});">↓</span></span>
+      </button>
+      <div id="panel-2" role="region" aria-labelledby="btn-2" style="display:grid; grid-template-rows:{{ acc2.rows }}; transition:grid-template-rows .5s cubic-bezier(.7,0,.2,1);">
+        <div style="overflow:hidden; min-height:0;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; padding:8px 0 48px;">
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">仕事内容</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">グループ各社にて営業職または技術職としてキャリアをスタート。丁寧な研修で美容業界をゼロから学べます。</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">求める人材</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">美容・ものづくりに興味のある方。学部学科不問。</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">勤務地</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0; color:rgba(17,17,17,0.8);">グループ各社所在地</p></div>
+            <div><div style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C9A96E; margin-bottom:10px;">雇用形態</div><p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; line-height:1.9; margin:0 0 20px; color:rgba(17,17,17,0.8);">正社員（新卒）</p><a href="#entry" style="display:inline-flex; text-decoration:none; color:#111; background:#C9A96E; padding:12px 24px; border-radius:2px; font-family:'Noto Sans JP',sans-serif; font-size:14px; letter-spacing:0.06em;">エントリーはこちら →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 — VOICES -->
+  <section id="voices" data-screen-label="Voices" style="position:relative; min-height:100dvh; background:#111111; overflow:hidden;">
+    <!-- testimonial 1 -->
+    <div style="position:absolute; inset:0; opacity:{{ testi.o0 }}; transition:opacity .8s ease; pointer-events:{{ testi.pe0 }}; display:flex; align-items:center; justify-content:center; padding:0 clamp(24px,10vw,200px);">
+      <image-slot id="voice-1" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1300&q=75&auto=format&fit=crop" placeholder="社員ポートレート①（営業）" style="position:absolute; inset:0; width:100%; height:100%; background:#0e0b08 url('images/voice1.png') center/cover;"></image-slot>
+      <div style="position:absolute; inset:0; background:rgba(17,17,17,0.62); pointer-events:none;"></div>
+      <div style="position:relative; text-align:center; max-width:900px;">
+        <p style="font-family:'Noto Serif JP',serif; font-weight:400; font-size:clamp(1.4rem,3.2vw,2.6rem); line-height:1.7; margin:0;">「美容の知識ゼロから始めた私が、<br>今では全国のサロンオーナーと語り合える。」</p>
+        <p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:14px; letter-spacing:0.1em; color:#C9A96E; margin:36px 0 0;">田中 優子 / コスモ営業部 / 入社3年目</p>
+      </div>
+    </div>
+    <!-- testimonial 2 -->
+    <div style="position:absolute; inset:0; opacity:{{ testi.o1 }}; transition:opacity .8s ease; pointer-events:{{ testi.pe1 }}; display:flex; align-items:center; justify-content:center; padding:0 clamp(24px,10vw,200px);">
+      <image-slot id="voice-2" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1300&q=75&auto=format&fit=crop" placeholder="社員ポートレート②（エンジニア）" style="position:absolute; inset:0; width:100%; height:100%; background:#0a0e12 url('images/voice2.png') center/cover;"></image-slot>
+      <div style="position:absolute; inset:0; background:rgba(17,17,17,0.62); pointer-events:none;"></div>
+      <div style="position:relative; text-align:center; max-width:900px;">
+        <p style="font-family:'Noto Serif JP',serif; font-weight:400; font-size:clamp(1.4rem,3.2vw,2.6rem); line-height:1.7; margin:0;">「自分が設計した製品が、<br>誰かの『美しい』を支えている。」</p>
+        <p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:14px; letter-spacing:0.1em; color:#C9A96E; margin:36px 0 0;">佐藤 健 / クレイツ 設計開発部 / 入社6年目</p>
+      </div>
+    </div>
+    <!-- testimonial 3 -->
+    <div style="position:absolute; inset:0; opacity:{{ testi.o2 }}; transition:opacity .8s ease; pointer-events:{{ testi.pe2 }}; display:flex; align-items:center; justify-content:center; padding:0 clamp(24px,10vw,200px);">
+      <image-slot id="voice-3" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1300&q=75&auto=format&fit=crop" placeholder="社員ポートレート③（新卒）" style="position:absolute; inset:0; width:100%; height:100%; background:#0e0d0b url('images/voice3.png') center/cover;"></image-slot>
+      <div style="position:absolute; inset:0; background:rgba(17,17,17,0.62); pointer-events:none;"></div>
+      <div style="position:relative; text-align:center; max-width:900px;">
+        <p style="font-family:'Noto Serif JP',serif; font-weight:400; font-size:clamp(1.4rem,3.2vw,2.6rem); line-height:1.7; margin:0;">「研修も先輩も手厚くて、<br>未経験でも安心して挑戦できた。」</p>
+        <p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:14px; letter-spacing:0.1em; color:#C9A96E; margin:36px 0 0;">鈴木 美咲 / 新卒入社 / 営業職 1年目</p>
+      </div>
+    </div>
+    <div style="position:absolute; bottom:48px; left:0; right:0; z-index:5; display:flex; justify-content:center; gap:16px;">
+      <button aria-label="社員の声 1" onClick="{{ setTesti0 }}" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer;"><span style="display:block; width:10px; height:10px; border-radius:50%; background:{{ testi.d0 }}; transition:background .3s ease, transform .3s ease;"></span></button>
+      <button aria-label="社員の声 2" onClick="{{ setTesti1 }}" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer;"><span style="display:block; width:10px; height:10px; border-radius:50%; background:{{ testi.d1 }}; transition:background .3s ease, transform .3s ease;"></span></button>
+      <button aria-label="社員の声 3" onClick="{{ setTesti2 }}" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer;"><span style="display:block; width:10px; height:10px; border-radius:50%; background:{{ testi.d2 }}; transition:background .3s ease, transform .3s ease;"></span></button>
+    </div>
+  </section>
+
+  <!-- 09 — CULTURE FILM STRIP -->
+  <section id="culture" data-screen-label="Culture" style="background:#F5F0E8; color:#111111; padding:clamp(70px,12vh,140px) 0; overflow:hidden;">
+    <div style="padding:0 clamp(24px,8vw,140px) 48px;">
+      <h2 style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(1.9rem,3.6vw,3.2rem); margin:0;">私たちの職場</h2>
+      <p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:15px; color:rgba(17,17,17,0.6); margin:16px 0 0;">オフィス、開発室、品質管理ラボ — 働く環境をのぞいてみてください。</p>
+    </div>
+    <div id="filmstrip-viewport" style="overflow:hidden; width:100%;">
+      <div id="filmstrip-track" style="display:flex; gap:24px; padding:0 clamp(24px,8vw,140px); width:max-content;">
+        <div style="flex:0 0 auto; width:clamp(260px,30vw,420px); aspect-ratio:4/3; scroll-snap-align:center; position:relative;"><image-slot id="film-1" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=75&auto=format&fit=crop" placeholder="エントランス / 受付" style="position:absolute; inset:0; width:100%; height:100%; background:#11100d url('images/film1.png') center/cover;"></image-slot></div>
+        <div style="flex:0 0 auto; width:clamp(220px,24vw,340px); aspect-ratio:3/4; scroll-snap-align:center; position:relative;"><image-slot id="film-2" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&q=75&auto=format&fit=crop" placeholder="執務スペース" style="position:absolute; inset:0; width:100%; height:100%; background:#0b1014 url('images/film2.png') center/cover;"></image-slot></div>
+        <div style="flex:0 0 auto; width:clamp(260px,30vw,420px); aspect-ratio:4/3; scroll-snap-align:center; position:relative;"><image-slot id="film-3" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=75&auto=format&fit=crop" placeholder="ミーティングルーム" style="position:absolute; inset:0; width:100%; height:100%; background:#11100d url('images/film3.png') center/cover;"></image-slot></div>
+        <div style="flex:0 0 auto; width:clamp(220px,24vw,340px); aspect-ratio:3/4; scroll-snap-align:center; position:relative;"><image-slot id="film-4" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=75&auto=format&fit=crop" placeholder="開発・実験室（R&D）" style="position:absolute; inset:0; width:100%; height:100%; background:#080f18 url('images/film4.png') center/cover;"></image-slot></div>
+        <div style="flex:0 0 auto; width:clamp(260px,30vw,420px); aspect-ratio:4/3; scroll-snap-align:center; position:relative;"><image-slot id="film-5" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&q=75&auto=format&fit=crop" placeholder="品質管理・検査室" style="position:absolute; inset:0; width:100%; height:100%; background:#0c1116 url('images/film5.png') center/cover;"></image-slot></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 — NUMBERS -->
+  <section id="numbers" data-screen-label="Numbers" style="background:#111111; padding:clamp(80px,14vh,160px) clamp(24px,8vw,140px);">
+    <div data-stats-row style="display:grid; grid-template-columns:repeat(4,1fr); gap:48px;">
+      <div style="text-align:center;">
+        <div style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(3rem,6vw,5.5rem); color:#F5F0E8; line-height:1;"><span data-count="71">71</span><span style="font-size:0.3em; color:#C9A96E; margin-left:6px;">名</span></div>
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:13px; letter-spacing:0.14em; color:#C9A96E; margin-top:18px;">従業員数</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(3rem,6vw,5.5rem); color:#F5F0E8; line-height:1;"><span data-count="3">3</span><span style="font-size:0.3em; color:#C9A96E; margin-left:6px;">社</span></div>
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:13px; letter-spacing:0.14em; color:#C9A96E; margin-top:18px;">グループ会社</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(3rem,6vw,5.5rem); color:#F5F0E8; line-height:1;"><span data-count="2017">2017</span><span style="font-size:0.3em; color:#C9A96E; margin-left:6px;">年</span></div>
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:13px; letter-spacing:0.14em; color:#C9A96E; margin-top:18px;">創業年</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Inter',sans-serif; font-weight:300; font-size:clamp(3rem,6vw,5.5rem); color:#F5F0E8; line-height:1;"><span data-count="20">20</span><span style="font-size:0.3em; color:#C9A96E; margin-left:6px;">名</span></div>
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:13px; letter-spacing:0.14em; color:#C9A96E; margin-top:18px;">年間採用人数</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 — ENTRY -->
+  <section id="entry" data-screen-label="Entry" style="min-height:100dvh; background:linear-gradient(160deg,rgba(16,16,21,0.74) 0%,rgba(26,26,46,0.80) 100%), url('images/entry.png') center center / cover fixed; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:clamp(60px,10vh,120px) 24px;">
+    <span style="font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.3em; color:#C9A96E;">ENTRY</span>
+    <h2 style="font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(2rem,4.4vw,3.8rem); color:#F5F0E8; margin:24px 0 0; line-height:1.45;">私たちと、美容の未来を<br>つくりませんか。</h2>
+    <p style="font-family:'Noto Sans JP',sans-serif; font-weight:300; font-size:clamp(0.95rem,1.4vw,1.1rem); color:rgba(245,240,232,0.7); margin:28px 0 0; line-height:1.9; max-width:560px;">コスモグループの採用に関するお問い合わせ・エントリーはこちら</p>
+    <a href="mailto:m-ebisawa@cosmo-group.net" style="margin-top:48px; text-decoration:none; color:#C9A96E; font-family:'Noto Sans JP',sans-serif; font-size:clamp(1rem,1.4vw,1.15rem); letter-spacing:0.1em; border:1px solid #C9A96E; padding:18px 56px; border-radius:2px; transition:background .35s ease, color .35s ease; animation:glowPulse 3.5s ease-in-out infinite;" style-hover="background:#C9A96E; color:#111111;">エントリーする</a>
+    <a href="mailto:m-ebisawa@cosmo-group.net" style="margin-top:28px; text-decoration:none; color:rgba(245,240,232,0.6); font-family:'Noto Sans JP',sans-serif; font-size:14px; letter-spacing:0.06em; border-bottom:1px solid rgba(245,240,232,0.25); padding-bottom:3px;">お問い合わせ</a>
+    <div style="margin-top:56px; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.06em; color:rgba(245,240,232,0.45); display:flex; flex-direction:column; gap:8px;">
+      <span>m-ebisawa@cosmo-group.net</span>
+      <span>092-552-5560</span>
+    </div>
+  </section>
+
+  <footer style="background:#0b0b0d; color:rgba(245,240,232,0.4); text-align:center; padding:40px 24px; font-family:'Noto Sans JP',sans-serif; font-size:12px; letter-spacing:0.08em;">
+    <div style="font-family:'Noto Serif JP',serif; color:rgba(245,240,232,0.7); font-size:15px; margin-bottom:10px;">株式会社コスモホールディングス</div>
+    © 2026 Cosmo Holdings Co., Ltd. All Rights Reserved.
+  </footer>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false, acc: [false, false, false], testi: 0 };
+
+  componentDidMount() {
+    this._wired = false;
+    this.waitForGsap(() => this.initScroll());
+    this.initBaseline();
+  }
+
+  waitForGsap(cb) {
+    if (window.gsap) { cb(); return; }
+    let n = 0;
+    const t = setInterval(() => {
+      if (window.gsap || n++ > 60) { clearInterval(t); cb(); }
+    }, 100);
+  }
+
+  // Reveals + counters + hero split — always run (no library needed)
+  initBaseline() {
+    if (this._baseline) return;
+    this._baseline = true;
+    const root = document;
+
+    // hero char split
+    const h1 = root.getElementById('hero-h1');
+    if (h1) {
+      const lines = h1.querySelectorAll('[data-line]');
+      const spans = [];
+      lines.forEach(line => {
+        const txt = line.textContent;
+        line.textContent = '';
+        [...txt].forEach(ch => {
+          const s = document.createElement('span');
+          s.textContent = ch;
+          s.style.display = 'inline-block';
+          s.style.opacity = '0';
+          s.style.transform = 'translateY(46px)';
+          s.style.transition = 'opacity .8s ease, transform .9s cubic-bezier(.22,1,.36,1)';
+          line.appendChild(s);
+          spans.push(s);
+        });
+      });
+      spans.forEach((s, i) => setTimeout(() => { s.style.opacity = '1'; s.style.transform = 'none'; }, 300 + i * 45));
+      const sub = root.getElementById('hero-sub');
+      const scroll = root.getElementById('hero-scroll');
+      const after = 300 + spans.length * 45 + 200;
+      if (sub) { sub.style.opacity = '0'; sub.style.transition = 'opacity 1s ease'; setTimeout(() => sub.style.opacity = '1', after); }
+      if (scroll) { scroll.style.transition = 'opacity 1s ease'; setTimeout(() => scroll.style.opacity = '1', after + 400); }
+    }
+
+    // generic reveals
+    const reveals = root.querySelectorAll('[data-reveal]');
+    reveals.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(34px)';
+      el.style.transition = 'opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1)';
+    });
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const d = parseInt(el.getAttribute('data-reveal-delay') || '0', 10);
+          setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, d);
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => io.observe(el));
+
+    // counters
+    const counters = root.querySelectorAll('[data-count]');
+    const cio = new IntersectionObserver((ents) => {
+      ents.forEach(e => { if (e.isIntersecting) { this.animateCount(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(el => cio.observe(el));
+
+    // nav background on scroll
+    const nav = root.getElementById('cosmo-nav');
+    if (nav) {
+      const onScroll = () => {
+        if (window.scrollY > window.innerHeight * 0.55) {
+          nav.style.background = 'rgba(17,17,17,0.82)';
+          nav.style.backdropFilter = 'blur(12px)';
+          nav.style.webkitBackdropFilter = 'blur(12px)';
+          nav.style.borderBottomColor = 'rgba(201,169,110,0.2)';
+        } else {
+          nav.style.background = 'transparent';
+          nav.style.backdropFilter = 'none';
+          nav.style.webkitBackdropFilter = 'none';
+          nav.style.borderBottomColor = 'transparent';
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+  }
+
+  animateCount(el) {
+    const raw = el.getAttribute('data-count');
+    const target = parseFloat(raw.replace(/,/g, ''));
+    const useComma = raw.indexOf(',') !== -1;
+    const dur = 1700;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      let v = Math.round(target * eased);
+      el.textContent = useComma ? v.toLocaleString('en-US') : String(v);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  initScroll() {
+    if (this._wired) return;
+    this._wired = true;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const gsap = window.gsap;
+
+    // Film strip gentle yoyo pan (no DOM duplication — keeps image-slot ids unique)
+    if (!isMobile) {
+      const track = document.getElementById('filmstrip-track');
+      const vp = document.getElementById('filmstrip-viewport');
+      if (track && vp) {
+        const startLoop = () => {
+          const dist = track.scrollWidth - vp.clientWidth;
+          if (dist <= 4) return;
+          if (this._loop) this._loop.kill();
+          gsap.set(track, { x: 0 });
+          this._loop = gsap.to(track, { x: -dist, duration: Math.max(8, dist / 26), ease: 'sine.inOut', repeat: -1, yoyo: true });
+        };
+        startLoop();
+        window.addEventListener('resize', startLoop);
+        vp.addEventListener('mouseenter', () => this._loop && this._loop.pause());
+        vp.addEventListener('mouseleave', () => this._loop && this._loop.play());
+      }
+    }
+
+    if (isMobile || !window.ScrollTrigger) return;
+
+    gsap.registerPlugin(window.ScrollTrigger);
+
+    // Lenis smooth scroll (desktop)
+    if (window.Lenis) {
+      const lenis = new window.Lenis({ duration: 1.1, smoothWheel: true });
+      lenis.on('scroll', window.ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+      this._lenis = lenis;
+    }
+
+    // Group message pinned reveal
+    const gmLines = document.querySelectorAll('#group-message [data-gm-line]');
+    if (gmLines.length) {
+      gsap.set(gmLines, { opacity: 0.14 });
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: '#group-message', start: 'top top', end: '+=180%', pin: true, scrub: 0.8 }
+      });
+      gmLines.forEach((l, i) => tl.to(l, { opacity: 1, duration: 1 }, i * 0.9));
+      tl.to('#gm-rule', { width: 100, duration: 0.8 }, '+=0.1');
+    }
+
+    // What we do bands slide in from alternating sides
+    gsap.utils.toArray('[data-band]').forEach((b, i) => {
+      gsap.from(b, {
+        x: i % 2 ? 100 : -100, opacity: 0,
+        scrollTrigger: { trigger: b, start: 'top 88%', end: 'top 55%', scrub: 1 }
+      });
+    });
+
+    window.ScrollTrigger.refresh();
+  }
+
+  // ---- interactive state ----
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  closeMenu = () => this.setState({ menuOpen: false });
+
+  toggleAcc(i) {
+    this.setState(s => {
+      const acc = [false, false, false];
+      acc[i] = !s.acc[i];
+      return { acc };
+    });
+  }
+  toggleAcc0 = () => this.toggleAcc(0);
+  toggleAcc1 = () => this.toggleAcc(1);
+  toggleAcc2 = () => this.toggleAcc(2);
+
+  setTesti0 = () => this.setState({ testi: 0 });
+  setTesti1 = () => this.setState({ testi: 1 });
+  setTesti2 = () => this.setState({ testi: 2 });
+
+  accObj(i) {
+    const open = this.state.acc[i];
+    return { rows: open ? '1fr' : '0fr', chevron: open ? '180deg' : '0deg', expanded: open ? 'true' : 'false' };
+  }
+
+  renderVals() {
+    const { menuOpen, testi } = this.state;
+    const dot = (i) => testi === i ? '#C9A96E' : 'rgba(245,240,232,0.3)';
+    return {
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      menu: {
+        transform: menuOpen ? 'translateX(0)' : 'translateX(100%)',
+        opacity: menuOpen ? 1 : 0,
+        pointer: menuOpen ? 'auto' : 'none'
+      },
+      toggleAcc0: this.toggleAcc0,
+      toggleAcc1: this.toggleAcc1,
+      toggleAcc2: this.toggleAcc2,
+      acc0: this.accObj(0),
+      acc1: this.accObj(1),
+      acc2: this.accObj(2),
+      setTesti0: this.setTesti0,
+      setTesti1: this.setTesti1,
+      setTesti2: this.setTesti2,
+      testi: {
+        o0: testi === 0 ? 1 : 0,
+        o1: testi === 1 ? 1 : 0,
+        o2: testi === 2 ? 1 : 0,
+        pe0: testi === 0 ? 'auto' : 'none',
+        pe1: testi === 1 ? 'auto' : 'none',
+        pe2: testi === 2 ? 'auto' : 'none',
+        d0: dot(0), d1: dot(1), d2: dot(2)
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
